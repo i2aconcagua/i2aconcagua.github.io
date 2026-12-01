@@ -276,3 +276,146 @@ function norm_(s) {
 function borrarTriggers_() {
   ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'completarFotos') ScriptApp.deleteTrigger(t); });
 }
+
+/* =====================================================================
+ * App de inventario para el celular (aplicación web privada)
+ * Se abre con el link de la implementación. Solo la cuenta autorizada puede usarla.
+ * ===================================================================== */
+const LISTAS = {
+  idioma: ['Español', 'Inglés', 'Japonés', 'Otro'],
+  condicion: ['Near Mint (NM)', 'Lightly Played (LP)', 'Moderately Played (MP)', 'Heavily Played (HP)', 'Dañada (DMG)'],
+  tipo: ['Elite Trainer Box', 'Booster Box', 'Booster Bundle', 'Sobre', 'Colección especial', 'Lata', 'Otro']
+};
+
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('app')
+    .setTitle('I² Inventario')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1')
+    .setFaviconUrl('https://i2aconcagua.github.io/icon.png');
+}
+
+function appInicio() {
+  return { listas: LISTAS, productos: appProductos_() };
+}
+
+function appProductos_() {
+  const ss = SpreadsheetApp.getActive();
+  const out = [];
+  HOJAS.forEach(h => {
+    const sh = ss.getSheetByName(h);
+    if (!sh) return;
+    const d = sh.getDataRange().getDisplayValues();
+    if (d.length < 2) return;
+    const c = colsTodas_(d[0]);
+    const v = (f, k) => c[k] >= 0 ? String(f[c[k]] || '').trim() : '';
+    for (let r = 1; r < d.length; r++) {
+      const f = d[r];
+      const nombre = v(f, 'nombre');
+      if (!nombre) continue;
+      out.push({
+        hoja: h, fila: r + 1, nombre: nombre, expansion: v(f, 'expansion'), numero: v(f, 'numero'), tipo: v(f, 'tipo'),
+        idioma: v(f, 'idioma'), condicion: v(f, 'condicion'), precio: numero_(v(f, 'precio')), stock: numero_(v(f, 'stock')),
+        visible: !/^no$/i.test(v(f, 'visible')), destacado: /^s/i.test(v(f, 'destacado')), foto: v(f, 'foto')
+      });
+    }
+  });
+  return out;
+}
+
+function appBuscarCartas(q) {
+  q = String(q || '').trim();
+  if (q.length < 2) return [];
+  const lista = json_('https://api.tcgdex.net/v2/en/cards?name=' + encodeURIComponent(q)) || [];
+  return lista.filter(c => c && c.image).slice(0, 150).map(c => ({ id: c.id, nombre: c.name, num: c.localId, img: c.image }));
+}
+
+function appCarta(id) {
+  const d = json_('https://api.tcgdex.net/v2/en/cards/' + encodeURIComponent(id));
+  if (!d) throw new Error('No encontré esa carta. Intenta de nuevo.');
+  const total = d.set && d.set.cardCount ? (d.set.cardCount.official || d.set.cardCount.total || '') : '';
+  return {
+    nombre: d.name || '', expansion: d.set ? d.set.name : '', numero: String(d.localId || '') + (total ? '/' + total : ''),
+    rareza: d.rarity || '', img: d.image ? d.image + '/high.webp' : ''
+  };
+}
+
+function appGuardar(p) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = SpreadsheetApp.getActive().getSheetByName(p.hoja);
+    if (!sh) throw new Error('No existe la pestaña ' + p.hoja);
+    const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+    const c = colsTodas_(head);
+    const nombre = String(p.nombre || '').trim();
+    if (!nombre) throw new Error('Falta el nombre del producto.');
+    const fila = new Array(head.length).fill('');
+    const set = (k, val) => { if (c[k] >= 0) fila[c[k]] = val; };
+    set('visible', 'Sí'); set('destacado', p.destacado ? 'Sí' : 'No'); set('nombre', nombre);
+    set('expansion', p.expansion || ''); set('numero', p.numero || ''); set('rareza', p.rareza || '');
+    set('idioma', p.idioma || ''); set('condicion', p.condicion || ''); set('tipo', p.tipo || '');
+    set('precio', numero_(p.precio)); set('stock', numero_(p.stock)); set('descripcion', p.descripcion || '');
+
+    let nota = '';
+    if (p.fotoBase64) {
+      const f = carpeta_().createFile(Utilities.newBlob(Utilities.base64Decode(p.fotoBase64), 'image/jpeg', nombre + '.jpg'));
+      compartir_(f.getId());
+      set('foto', 'https://drive.google.com/file/d/' + f.getId() + '/view');
+      nota = 'Foto propia (carpeta "' + CARPETA + '").';
+    }
+    const r = sh.getLastRow() + 1;
+    if (c.numero >= 0) sh.getRange(r, c.numero + 1).setNumberFormat('@'); // que "12/30" no se convierta en fecha
+    sh.getRange(r, 1, 1, fila.length).setValues([fila]);
+
+    if (c.foto >= 0) {
+      if (nota) {
+        sh.getRange(r, c.foto + 1).setNote(nota);
+      } else {
+        let url = p.foto || '';
+        try { if (!url) url = p.hoja === 'Singles' ? buscarCarta_(fila, c) : buscarSellado_(fila, c); } catch (e) { url = ''; }
+        if (url) {
+          sh.getRange(r, c.foto + 1).setValue(url).setNote('Foto automática (' + (p.hoja === 'Singles' ? 'TCGdex' : 'TCGplayer') +
+            '). Para usar una propia, súbela a la carpeta "' + CARPETA + '" con el nombre: ' + nombre + ' [' + firma_(fila, c) + ']');
+        }
+      }
+    }
+    return { ok: true, fila: r };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function appActualizar(hoja, fila, nombre, cambios) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = SpreadsheetApp.getActive().getSheetByName(hoja);
+    const d = sh.getDataRange().getValues();
+    const c = colsTodas_(d[0]);
+    let r = fila - 1;
+    if (!d[r] || String(d[r][c.nombre]).trim() !== nombre) {
+      r = d.findIndex((f, i) => i > 0 && String(f[c.nombre]).trim() === nombre);
+      if (r < 1) throw new Error('No encontré "' + nombre + '". Puede que lo hayan borrado: recarga la app.');
+    }
+    if ('stock' in cambios && c.stock >= 0) sh.getRange(r + 1, c.stock + 1).setValue(numero_(cambios.stock));
+    if ('precio' in cambios && c.precio >= 0) sh.getRange(r + 1, c.precio + 1).setValue(numero_(cambios.precio));
+    if ('visible' in cambios && c.visible >= 0) sh.getRange(r + 1, c.visible + 1).setValue(cambios.visible ? 'Sí' : 'No');
+    if ('destacado' in cambios && c.destacado >= 0) sh.getRange(r + 1, c.destacado + 1).setValue(cambios.destacado ? 'Sí' : 'No');
+    return { fila: r + 1 };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function colsTodas_(cabecera) {
+  const h = cabecera.map(x => norm_(String(x).replace(/\(.*?\)/g, '')));
+  const out = {};
+  ['visible', 'destacado', 'nombre', 'expansion', 'numero', 'rareza', 'idioma', 'condicion', 'precio', 'stock', 'foto', 'descripcion', 'tipo']
+    .forEach(k => { out[k] = h.findIndex(x => x.indexOf(k) === 0); });
+  return out;
+}
+
+function numero_(v) {
+  const d = String(v == null ? '' : v).replace(/[^\d]/g, '');
+  return d ? Math.max(0, parseInt(d, 10)) : 0;
+}

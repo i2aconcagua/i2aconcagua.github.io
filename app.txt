@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f1;--card:#fff;--ink:#121317;--mute:#62666f;--line:#e6e4de;--red:#e3350d;--ok:#1c9c52;--r:14px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;padding-bottom:84px}
+h1,h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 16px}
+header img{width:36px;height:36px}
+header b{font-family:"Plus Jakarta Sans",sans-serif;font-size:17px}
+header small{display:block;color:var(--mute);font-size:12px;font-weight:500}
+main{padding:16px;max-width:640px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+h2{font-size:22px;margin:4px 0 12px}
+.hint{color:var(--mute);font-size:14px;margin:-6px 0 14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14px 0 6px}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 14px;font-size:16px;outline:0}
+textarea{padding:12px 14px;min-height:72px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:16px;cursor:pointer;margin-top:18px}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.small{min-height:40px;font-size:14px;margin:0;width:auto;padding:0 16px}
+.btn:disabled{opacity:.5}
+.link{background:none;border:0;color:var(--red);font-weight:600;padding:12px 0;cursor:pointer;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.res button{border:0;background:#fff;border-radius:10px;padding:6px;cursor:pointer;text-align:center}
+.res img{width:100%;aspect-ratio:63/88;object-fit:contain;display:block}
+.res span{display:block;font-size:12px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick{display:flex;gap:14px;align-items:center;background:#fff;border-radius:var(--r);padding:12px;margin-bottom:4px}
+.pick img{width:84px;border-radius:6px}
+.pick b{display:block;font-size:17px}.pick span{color:var(--mute);font-size:14px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.step button{width:52px;min-height:48px;border:0;background:none;font-size:22px;cursor:pointer}
+.step input{border:0;text-align:center;border-radius:0;min-height:48px;padding:0}
+.toggle{color:var(--ink);font-size:16px;display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:52px;margin-top:14px;font-weight:600}
+.toggle input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+.photo{display:flex;align-items:center;gap:12px;margin-top:14px}
+.photo img{width:64px;height:64px;object-fit:cover;border-radius:10px}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.it{background:#fff;border-radius:var(--r);padding:10px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center}
+.it.off{opacity:.5}
+.it img,.it .noimg{width:52px;height:64px;object-fit:contain;border-radius:6px;background:var(--bg)}
+.it b{display:block;font-size:15px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it span{display:block;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it .pr{border:0;background:none;padding:2px 0;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;text-decoration:underline dotted}
+.ctl{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mini{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.mini button{width:36px;height:36px;border:0;background:none;font-size:20px;cursor:pointer}
+.mini em{font-style:normal;font-weight:700;min-width:22px;text-align:center}
+.eye{border:0;background:none;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;padding:4px 0}
+.out{color:var(--red)!important;font-weight:600}
+.edit{grid-column:1/-1;display:flex;gap:8px}
+.edit input{min-height:42px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;min-height:56px;border-radius:12px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--ink);background:var(--bg)}
+.toast{position:fixed;left:50%;bottom:96px;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90vw;text-align:center}
+.toast.on{opacity:1}.toast.err{background:var(--red)}
+.load{color:var(--mute);text-align:center;padding:24px 0}
+</style>
+</head>
+<body>
+<header><img src="https://i2aconcagua.github.io/logo.png" alt=""><div><b>Inventario I²</b><small>Ilusiones Industriales · San Felipe</small></div></header>
+
+<main>
+ <!-- CARTA -->
+ <section class="view on" id="v-carta">
+  <div id="c-buscar">
+   <h2>Agregar carta</h2>
+   <p class="hint">Busca por el nombre del Pokémon y elige la carta por su foto.</p>
+   <div class="row"><input id="cq" placeholder="Ej: Sylveon ex" autocomplete="off"><input id="cn" placeholder="N° (opcional)" inputmode="numeric" style="flex:.55"></div>
+   <button class="btn" id="cBuscar">Buscar</button>
+   <div id="cRes"></div>
+   <button class="link" id="cManual">¿No aparece? Ingresarla a mano</button>
+  </div>
+  <div id="c-form" hidden>
+   <button class="link" id="cVolver">← Volver a buscar</button>
+   <div class="pick" id="cPick"></div>
+   <label>Nombre</label><input id="c_nombre">
+   <div class="row"><div><label>Expansión</label><input id="c_expansion"></div><div style="flex:.6"><label>Número</label><input id="c_numero"></div></div>
+   <label>Rareza</label><input id="c_rareza">
+   <label>Idioma</label><div class="chips" id="c_idioma"></div>
+   <label>Condición</label><select id="c_condicion"></select>
+   <div class="row"><div><label>Precio (CLP)</label><input id="c_precio" inputmode="numeric" placeholder="8000"></div>
+    <div style="flex:.8"><label>Stock</label><div class="step"><button data-s="c_stock" data-d="-1">−</button><input id="c_stock" value="1" inputmode="numeric"><button data-s="c_stock" data-d="1">+</button></div></div></div>
+   <label class="toggle">Destacado en la portada <input type="checkbox" id="c_destacado"></label>
+   <label>Descripción (opcional)</label><textarea id="c_descripcion"></textarea>
+   <div class="photo"><button class="btn sec small" data-foto="c">📷 Foto propia (opcional)</button><img id="c_fprev" hidden alt=""></div>
+   <input type="file" accept="image/*" id="c_file" hidden>
+   <button class="btn" id="cGuardar">Guardar carta</button>
+  </div>
+ </section>
+
+ <!-- SELLADO -->
+ <section class="view" id="v-sellado">
+  <h2>Agregar sellado</h2>
+  <p class="hint">La foto se busca sola. Si prefieres, saca una con la cámara.</p>
+  <label>Tipo</label><div class="chips" id="s_tipo"></div>
+  <label>Expansión (en inglés)</label><input id="s_expansion" placeholder="Ej: Delta Reign">
+  <label>Nombre como se verá en la página</label><input id="s_nombre" placeholder="Ej: Booster Bundle Delta Reign (Español)">
+  <label>Idioma</label><div class="chips" id="s_idioma"></div>
+  <div class="row"><div><label>Precio (CLP)</label><input id="s_precio" inputmode="numeric" placeholder="32000"></div>
+   <div style="flex:.8"><label>Stock</label><div class="step"><button data-s="s_stock" data-d="-1">−</button><input id="s_stock" value="1" inputmode="numeric"><button data-s="s_stock" data-d="1">+</button></div></div></div>
+  <label class="toggle">Destacado en la portada <input type="checkbox" id="s_destacado"></label>
+  <label>Descripción (opcional)</label><textarea id="s_descripcion"></textarea>
+  <div class="photo"><button class="btn sec small" data-foto="s">📷 Sacar foto (opcional)</button><img id="s_fprev" hidden alt=""></div>
+  <input type="file" accept="image/*" id="s_file" hidden>
+  <button class="btn" id="sGuardar">Guardar sellado</button>
+ </section>
+
+ <!-- INVENTARIO -->
+ <section class="view" id="v-inv">
+  <h2>Inventario</h2>
+  <input id="iq" placeholder="Buscar producto" autocomplete="off">
+  <div class="chips" id="iFil" style="margin-top:10px"></div>
+  <div class="list" id="iList"><div class="load">Cargando…</div></div>
+ </section>
+</main>
+
+<nav>
+ <button class="on" data-v="carta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 8v8M8 12h8"/></svg>Carta</button>
+ <button data-v="sellado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>Sellado</button>
+ <button data-v="inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Inventario</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clp = n => "$" + Number(n || 0).toLocaleString("es-CL");
+const digits = v => { const d = String(v ?? "").replace(/\D/g, ""); return d ? parseInt(d, 10) : 0; };
+const run = (fn, ...a) => new Promise((ok, ko) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => ko(e && e.message ? e : new Error(String(e))))[fn](...a));
+let L = {idioma:[], condicion:[], tipo:[]}, P = [], filtro = "todo", carta = null, fotos = {c:null, s:null}, tt;
+
+function toast(msg, err){ const t = $("#toast"); t.textContent = msg; t.className = "toast on" + (err ? " err" : ""); clearTimeout(tt); tt = setTimeout(() => t.className = "toast", 2600); }
+function chips(el, opts, val){ el.innerHTML = opts.map(o => '<button type="button" class="chip' + (o === val ? " on" : "") + '">' + esc(o) + '</button>').join(""); el.dataset.val = val || ""; }
+document.addEventListener("click", e => {
+  const ch = e.target.closest(".chips .chip");
+  if (ch && ch.parentElement.id !== "iFil") { const p = ch.parentElement; p.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === ch)); p.dataset.val = ch.textContent; }
+});
+function img(u){
+  if (!u) return "";
+  const m = u.match(/\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/);
+  return (m && /google\.com/.test(u)) ? "https://lh3.googleusercontent.com/d/" + m[1] + "=w200" : u.replace("/high.webp", "/low.webp");
+}
+
+// Navegación
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + b.dataset.v));
+  if (b.dataset.v === "inv") cargar();
+  scrollTo(0, 0);
+});
+// Steppers
+document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const i = $("#" + b.dataset.s); i.value = Math.max(0, digits(i.value) + Number(b.dataset.d)); });
+
+// Fotos (cámara o galería), comprimidas antes de subir
+function comprimir(file){
+  return new Promise((ok, ko) => {
+    const im = new Image(), url = URL.createObjectURL(file);
+    im.onload = () => { const s = Math.min(1, 1400 / Math.max(im.width, im.height)); const cv = document.createElement("canvas");
+      cv.width = Math.round(im.width * s); cv.height = Math.round(im.height * s); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url); ok(cv.toDataURL("image/jpeg", 0.85)); };
+    im.onerror = ko; im.src = url;
+  });
+}
+document.querySelectorAll("[data-foto]").forEach(b => b.onclick = () => $("#" + b.dataset.foto + "_file").click());
+for (const k of ["c", "s"]) $("#" + k + "_file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const url = await comprimir(f); fotos[k] = url.split(",")[1]; const pv = $("#" + k + "_fprev"); pv.src = url; pv.hidden = false; }
+  catch (err) { toast("No pude leer esa foto", true); }
+};
+
+// ---------- CARTA ----------
+async function buscar(){
+  const q = $("#cq").value.trim(), n = digits($("#cn").value);
+  if (q.length < 2) { toast("Escribe al menos 2 letras", true); return; }
+  $("#cRes").innerHTML = '<div class="load">Buscando cartas…</div>';
+  try {
+    let r = await run("appBuscarCartas", q);
+    if (n) r = r.filter(c => digits(c.num) === n);
+    $("#cRes").innerHTML = r.length ? '<div class="res">' + r.map(c => '<button data-id="' + esc(c.id) + '"><img loading="lazy" src="' + esc(c.img) + '/low.webp" alt=""><span>' + esc(c.nombre) + ' · ' + esc(c.num) + '</span></button>').join("") + '</div>'
+      : '<div class="load">No encontré cartas con ese nombre' + (n ? " y número" : "") + '. Prueba solo con el nombre del Pokémon.</div>';
+  } catch (e) { $("#cRes").innerHTML = ""; toast("No se pudo buscar: " + e.message, true); }
+}
+$("#cBuscar").onclick = buscar;
+$("#cq").onkeydown = $("#cn").onkeydown = e => { if (e.key === "Enter") buscar(); };
+$("#cRes").onclick = async e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  b.style.opacity = .4;
+  try { carta = await run("appCarta", b.dataset.id); abrirForm(carta); }
+  catch (err) { toast(err.message, true); } finally { b.style.opacity = 1; }
+};
+$("#cManual").onclick = () => { carta = null; abrirForm({nombre: $("#cq").value.trim(), expansion:"", numero:"", rareza:"", img:""}); };
+$("#cVolver").onclick = () => { $("#c-form").hidden = true; $("#c-buscar").hidden = false; };
+function abrirForm(c){
+  $("#c-buscar").hidden = true; $("#c-form").hidden = false; scrollTo(0, 0);
+  $("#cPick").innerHTML = c.img ? '<img src="' + esc(c.img.replace("/high.webp", "/low.webp")) + '" alt=""><div><b>' + esc(c.nombre) + '</b><span>' + esc(c.expansion) + ' · ' + esc(c.numero) + '</span></div>'
+    : '<div><b>Carta ingresada a mano</b><span>La foto se buscará sola, o puedes sacar una propia.</span></div>';
+  for (const k of ["nombre","expansion","numero","rareza"]) $("#c_" + k).value = c[k] || "";
+  $("#c_precio").value = ""; $("#c_stock").value = 1; $("#c_destacado").checked = false; $("#c_descripcion").value = "";
+  chips($("#c_idioma"), L.idioma, "Inglés");
+  $("#c_condicion").innerHTML = L.condicion.map(o => '<option>' + esc(o) + '</option>').join("");
+  fotos.c = null; $("#c_fprev").hidden = true; $("#c_file").value = "";
+}
+$("#cGuardar").onclick = async () => {
+  const d = {hoja:"Singles", nombre:$("#c_nombre").value.trim(), expansion:$("#c_expansion").value.trim(), numero:$("#c_numero").value.trim(),
+    rareza:$("#c_rareza").value.trim(), idioma:$("#c_idioma").dataset.val, condicion:$("#c_condicion").value, precio:digits($("#c_precio").value),
+    stock:digits($("#c_stock").value), destacado:$("#c_destacado").checked, descripcion:$("#c_descripcion").value.trim(),
+    foto: carta && carta.img && !fotos.c ? carta.img : "", fotoBase64: fotos.c || ""};
+  if (!d.nombre) return toast("Falta el nombre", true);
+  if (!d.precio) return toast("Falta el precio", true);
+  await guardar($("#cGuardar"), d, () => { $("#c-form").hidden = true; $("#c-buscar").hidden = false; $("#cRes").innerHTML = ""; $("#cq").value = ""; $("#cn").value = ""; });
+};
+
+// ---------- SELLADO ----------
+function limpiarSellado(){
+  chips($("#s_tipo"), L.tipo, ""); chips($("#s_idioma"), L.idioma, "Inglés");
+  for (const k of ["expansion","nombre","precio","descripcion"]) $("#s_" + k).value = "";
+  $("#s_stock").value = 1; $("#s_destacado").checked = false; fotos.s = null; $("#s_fprev").hidden = true; $("#s_file").value = "";
+}
+$("#sGuardar").onclick = async () => {
+  const d = {hoja:"Sellados", tipo:$("#s_tipo").dataset.val, expansion:$("#s_expansion").value.trim(), nombre:$("#s_nombre").value.trim(),
+    idioma:$("#s_idioma").dataset.val, precio:digits($("#s_precio").value), stock:digits($("#s_stock").value), destacado:$("#s_destacado").checked,
+    descripcion:$("#s_descripcion").value.trim(), fotoBase64: fotos.s || ""};
+  if (!d.tipo) return toast("Elige el tipo de producto", true);
+  if (!d.nombre) d.nombre = [d.tipo, d.expansion].filter(Boolean).join(" ") + (d.idioma && d.idioma !== "Inglés" ? " (" + d.idioma + ")" : "");
+  if (!d.expansion) return toast("Falta la expansión", true);
+  if (!d.precio) return toast("Falta el precio", true);
+  await guardar($("#sGuardar"), d, limpiarSellado);
+};
+
+async function guardar(btn, d, despues){
+  const txt = btn.textContent; btn.disabled = true; btn.textContent = d.fotoBase64 ? "Subiendo foto y guardando…" : "Guardando…";
+  try { await run("appGuardar", d); toast("✓ " + d.nombre + " guardado"); despues(); P = []; }
+  catch (e) { toast("No se guardó: " + e.message, true); }
+  finally { btn.disabled = false; btn.textContent = txt; }
+}
+
+// ---------- INVENTARIO ----------
+const FIL = [["todo","Todo"],["Singles","Singles"],["Sellados","Sellados"],["agotados","Agotados"],["ocultos","Ocultos"]];
+function pintarFiltros(){ $("#iFil").innerHTML = FIL.map(([k, t]) => '<button class="chip' + (k === filtro ? " on" : "") + '" data-f="' + k + '">' + t + '</button>').join(""); }
+$("#iFil").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { filtro = b.dataset.f; pintarFiltros(); lista(); } };
+$("#iq").oninput = () => lista();
+async function cargar(force){
+  if (P.length && !force) return lista();
+  $("#iList").innerHTML = '<div class="load">Cargando…</div>';
+  try { const r = await run("appInicio"); L = r.listas; P = r.productos; lista(); }
+  catch (e) { $("#iList").innerHTML = '<div class="load">No se pudo cargar: ' + esc(e.message) + '</div>'; }
+}
+function lista(){
+  const q = $("#iq").value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const r = P.map((p, i) => [p, i]).filter(([p]) => (filtro === "todo" || p.hoja === filtro || (filtro === "agotados" && p.stock <= 0) || (filtro === "ocultos" && !p.visible)) &&
+    (!q || [p.nombre, p.expansion, p.numero, p.tipo].join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q)));
+  $("#iList").innerHTML = r.length ? r.map(([p, i]) => '<div class="it' + (p.visible ? "" : " off") + '" data-i="' + i + '">' +
+    (p.foto ? '<img loading="lazy" src="' + esc(img(p.foto)) + '" alt="">' : '<div class="noimg"></div>') +
+    '<div><b>' + esc(p.nombre) + '</b><span>' + esc([p.hoja === "Singles" ? p.numero : p.tipo, p.expansion, p.idioma].filter(Boolean).join(" · ")) + '</span>' +
+    '<button class="pr" data-a="precio">' + clp(p.precio) + '</button></div>' +
+    '<div class="ctl"><div class="mini"><button data-a="menos">−</button><em class="' + (p.stock <= 0 ? "out" : "") + '">' + p.stock + '</em><button data-a="mas">+</button></div>' +
+    '<button class="eye" data-a="vis">' + (p.visible ? "Ocultar" : "Mostrar") + '</button></div></div>').join("")
+    : '<div class="load">No hay productos con ese filtro.</div>';
+}
+$("#iList").onclick = async e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const row = b.closest("[data-i]"), p = P[row.dataset.i], a = b.dataset.a;
+  if (a === "precio") {
+    if (row.querySelector(".edit")) return;
+    row.insertAdjacentHTML("beforeend", '<div class="edit"><input inputmode="numeric" value="' + p.precio + '"><button class="btn small" data-a="okp">Guardar</button></div>');
+    row.querySelector(".edit input").focus(); return;
+  }
+  const cambios = {};
+  if (a === "menos") cambios.stock = Math.max(0, p.stock - 1);
+  if (a === "mas") cambios.stock = p.stock + 1;
+  if (a === "vis") cambios.visible = !p.visible;
+  if (a === "okp") { const v = digits(row.querySelector(".edit input").value); if (!v) return toast("Escribe un precio", true); cambios.precio = v; }
+  const antes = Object.assign({}, p);
+  Object.assign(p, cambios); lista();
+  try { const r = await run("appActualizar", p.hoja, p.fila, p.nombre, cambios); p.fila = r.fila;
+    toast(a === "vis" ? (p.visible ? "Visible en la página" : "Oculto de la página") : a === "okp" ? "Precio actualizado" : "Stock: " + p.stock); }
+  catch (err) { Object.assign(p, antes); lista(); toast(err.message, true); }
+};
+
+// Inicio
+pintarFiltros();
+run("appInicio").then(r => { L = r.listas; P = r.productos; limpiarSellado(); }).catch(e => toast("No se pudo conectar: " + e.message, true));
+}
+</script>
+</body>
+</html>
