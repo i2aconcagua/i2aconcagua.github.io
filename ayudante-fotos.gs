@@ -233,9 +233,19 @@ function json_(url) {
   return JSON.parse(r.getContentText());
 }
 
+// Las carpetas se recuerdan por su ID, así funcionan igual para todas las cuentas que administran la tienda
+function carpetaPorNombre_(nombre, clave) {
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty(clave);
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) {} }
+  const it = DriveApp.getFoldersByName(nombre);
+  const f = it.hasNext() ? it.next() : DriveApp.createFolder(nombre);
+  props.setProperty(clave, f.getId());
+  return f;
+}
+
 function carpeta_() {
-  const it = DriveApp.getFoldersByName(CARPETA);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(CARPETA);
+  return carpetaPorNombre_(CARPETA, 'CARPETA_FOTOS_ID');
 }
 
 function fotosPropias_() {
@@ -462,8 +472,7 @@ function respaldoAhora() {
 
 function respaldoSemanal() {
   const ss = SpreadsheetApp.getActive();
-  const it = DriveApp.getFoldersByName(CARPETA_RESPALDOS);
-  const destino = it.hasNext() ? it.next() : DriveApp.createFolder(CARPETA_RESPALDOS);
+  const destino = carpetaPorNombre_(CARPETA_RESPALDOS, 'CARPETA_RESPALDOS_ID');
   DriveApp.getFileById(ss.getId()).makeCopy('Respaldo inventario ' + hoy_(), destino);
   const copias = [];
   const archivos = destino.getFiles();
