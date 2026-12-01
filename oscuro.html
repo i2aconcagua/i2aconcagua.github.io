@@ -155,6 +155,9 @@ main{padding-block:22px 80px}
 .addr svg{margin-top:4px;color:var(--yel)}
 .visit p.sub{color:var(--mute);margin:0 0 22px}
 
+.ship{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);max-width:600px}
+.ship svg{width:24px;height:24px;color:var(--yel);margin-top:2px}
+.ship h3{font-size:17px;margin:0 0 4px}.ship p{margin:0;color:var(--mute)}.ship b{color:var(--ink)}
 /* Footer + floating */
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
@@ -198,9 +201,9 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 <section class="hero">
  <div class="wrap">
   <div>
-   <span class="kicker">Pokémon TCG · San Felipe</span>
+   <span class="kicker">Tienda TCG · San Felipe</span>
    <h1 id="tag">Singles y producto sellado Pokémon TCG</h1>
-   <p>Revisa precios y stock al día. ¿Te interesa algo? Consulta por WhatsApp con un toque.</p>
+   <p>Tenemos stock actualizado al día. Si te interesa algo, puedes clickear en el producto y preguntarnos.</p>
    <div class="cta">
     <a class="btn ink" href="#singles">Ver singles</a>
     <a class="btn line" href="#sellados">Ver sellados</a>
@@ -250,6 +253,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
    <h2>Visítanos en San Felipe</h2>
    <p class="addr"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="addr">Toro Mazote 1201 D, San Felipe, Chile</span></p>
    <p class="sub">Escríbenos antes para confirmar stock y coordinar tu visita o retiro.</p>
+   <div class="ship"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><h3>¿Hacen envíos?</h3><p>Sí. Entregamos en <b>Santiago los días martes</b>, y en <b>San Felipe</b> tenemos más disponibilidad. Escríbenos para coordinar.</p></div></div>
    <div class="cta"><a class="btn ink" id="maps" href="#" target="_blank" rel="noopener">Cómo llegar</a><a class="btn wa" id="waVisit" href="#" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a></div>
   </div>
  </div>

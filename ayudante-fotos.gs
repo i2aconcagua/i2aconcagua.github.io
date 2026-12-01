@@ -177,8 +177,13 @@ function buscarSellado_(fila, col) {
       const pn = norm_(p[0]);
       let pts = 0;
       if (claves.some(k => pn.indexOf(k) >= 0)) pts += 5;
-      ['case', 'code card', 'pokemon center', 'bundle of', 'set of'].forEach(m => { if (pn.indexOf(m) >= 0 && nombre.indexOf(m) < 0) pts -= 6; });
+      // Variantes que no son el producto normal: se descartan salvo que el nombre las pida
+      ['case', 'display', 'half', 'code card', 'pokemon center', 'bundle of', 'set of', 'art bundle', 'blister', 'exclusive'].forEach(m => {
+        if (pn.indexOf(m) >= 0 && nombre.indexOf(m) < 0 && !(m === 'display' && tipo === 'booster box') && !(m === 'blister' && tipo === 'sobre')) pts -= 6;
+      });
       palabras.forEach(w => { if ((' ' + pn + ' ').indexOf(' ' + w + ' ') >= 0) pts += 1; });
+      // A igual puntaje, gana el nombre más corto (el producto "normal")
+      pts -= pn.split(' ').filter(w => palabras.indexOf(w) < 0 && claves.join(' ').indexOf(w) < 0).length * 0.1;
       if (pts > mejorP) { mejorP = pts; mejor = p; }
     }
   }
