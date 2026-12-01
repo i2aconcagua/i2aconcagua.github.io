@@ -6,6 +6,11 @@
 <title>Ilusiones Industriales · TCG</title>
 <meta name="description" content="Catálogo de singles y producto sellado Pokémon TCG. Consulta por WhatsApp.">
 <meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Ilusiones Industriales · San Felipe">
+<meta property="og:description" content="Singles y producto sellado Pokémon TCG. Revisa precios y stock, y consulta por WhatsApp.">
+<meta property="og:image" content="https://i2aconcagua.github.io/og.png">
+<meta property="og:url" content="https://i2aconcagua.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,10 +36,9 @@ svg.i{width:18px;height:18px;flex:none}
 .top{border-bottom:1px solid var(--line);background:var(--bg)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mark{width:28px;height:28px;border-radius:8px;flex:none;position:relative;overflow:hidden;
- background:conic-gradient(from 200deg,#ff6b6b,#ffd166,#06d6a0,#4cc9f0,#b388ff,#ff6b6b)}
-.mark::after{content:"";position:absolute;inset:5px;border-radius:4px;background:var(--bg)}
-.mark::before{content:"";position:absolute;inset:9px;border-radius:2px;background:var(--red);z-index:1}
+.logo{width:44px;height:44px;object-fit:contain;flex:none}
+.brand small{display:block;font:500 13px/1.2 Inter,sans-serif;color:var(--mute)}
+.brand .bn{overflow:hidden;text-overflow:ellipsis;line-height:1.15}
 .acts{display:flex;align-items:center;gap:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;
  font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
@@ -139,6 +143,14 @@ main{padding-block:22px 90px}
 .det .btn{width:100%;min-height:52px;font-size:16px}
 .note{font-size:13px;color:var(--mute);margin:-6px 0 0;text-align:center}
 
+/* Visit */
+.visit{padding-block:clamp(36px,6vw,72px);border-top:1px solid var(--line)}
+.visit .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.visit img{width:clamp(140px,20vw,220px);height:auto}
+.visit h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
+.addr{display:flex;gap:10px;align-items:flex-start;font-size:18px;font-weight:600;margin:0 0 6px}
+.addr svg{margin-top:4px;color:var(--red)}
+.visit p.sub{color:var(--mute);margin:0 0 22px}
 /* Footer + floating */
 footer{background:var(--soft);padding-block:36px;font-size:14px;color:var(--mute)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
@@ -156,6 +168,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
  .sheet{align-items:flex-end;padding:0}.box{border-radius:22px 22px 0 0;max-height:92vh}
 }
 @media(max-width:600px){
+ .visit .wrap{grid-template-columns:1fr;justify-items:start}.visit img{width:120px}
  .top .btn.wa span{display:none}.top .btn.wa{width:44px;padding:0}
  .row{flex-direction:column;align-items:stretch}.tabs{justify-content:space-between}.tabs button{flex:1}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
@@ -171,7 +184,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 
 <header class="top">
  <div class="wrap">
-  <a class="brand" href="#"><span class="mark" aria-hidden="true"></span><span id="name">Ilusiones Industriales</span></a>
+  <a class="brand" href="#"><img class="logo" src="logo.png" alt="Logo I² San Felipe"><span class="bn"><span id="name">Ilusiones Industriales</span><small>San Felipe</small></span></a>
   <div class="acts">
    <a class="btn line ic" id="ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" hidden>
     <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -184,7 +197,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 <section class="hero">
  <div class="wrap">
   <div>
-   <span class="kicker">Pokémon TCG · Chile</span>
+   <span class="kicker">Pokémon TCG · San Felipe</span>
    <h1 id="tag">Singles y producto sellado Pokémon TCG</h1>
    <p>Revisa precios y stock al día. ¿Te interesa algo? Consulta por WhatsApp con un toque.</p>
    <div class="cta">
@@ -229,9 +242,21 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
  <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </main>
 
+<section class="visit" id="visita">
+ <div class="wrap">
+  <img src="logo.png" alt="Logo I² San Felipe">
+  <div>
+   <h2>Visítanos en San Felipe</h2>
+   <p class="addr"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="addr">Toro Mazote 1201 D, San Felipe, Chile</span></p>
+   <p class="sub">Escríbenos antes para confirmar stock y coordinar tu visita o retiro.</p>
+   <div class="cta"><a class="btn ink" id="maps" href="#" target="_blank" rel="noopener">Cómo llegar</a><a class="btn wa" id="waVisit" href="#" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a></div>
+  </div>
+ </div>
+</section>
+
 <footer>
  <div class="wrap">
-  <div><strong id="fName">Ilusiones Industriales</strong>Precios en pesos chilenos. Stock sujeto a confirmación por WhatsApp.</div>
+  <div><strong id="fName">Ilusiones Industriales</strong><span id="fAddr">Toro Mazote 1201 D, San Felipe, Chile</span><br>Precios en pesos chilenos. Stock sujeto a confirmación por WhatsApp.</div>
   <div class="links"><a class="btn line" id="fIg" href="#" target="_blank" rel="noopener" hidden>Instagram</a><a class="btn wa" id="fWa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a></div>
  </div>
 </footer>
@@ -299,10 +324,12 @@ function toConfig(rows){
     else if (k.startsWith("instagram")) c.ig = v.replace(/^@/,"").replace(/.*instagram\.com\//,"").replace(/\/.*$/,"");
     else if (k.startsWith("frase")) c.frase = v;
     else if (k.startsWith("avisar")) c.umbral = num(v);
+    else if (k.startsWith("direccion") && v) c.dir = v;
   }
   return c;
 }
 
+const DIR = "Toro Mazote 1201 D, San Felipe, Chile 2170000";
 let ALL = [], CFG = {umbral:2}, tab = "todo";
 const short = s => (String(s).match(/\(([^)]+)\)/) || [,s])[1];
 const status = p => p.stock <= 0 ? "out" : p.stock <= (CFG.umbral || 0) ? "low" : "ok";
@@ -395,8 +422,11 @@ function hero(){
 function applyConfig(){
   if (CFG.nombre){ $("#name").textContent = CFG.nombre; $("#fName").textContent = CFG.nombre; document.title = CFG.nombre + " · TCG"; }
   if (CFG.frase) $("#tag").textContent = CFG.frase;
+  const dir = CFG.dir || DIR;
+  $("#addr").textContent = dir.replace(/\s*\d{7}\s*$/,""); $("#fAddr").textContent = $("#addr").textContent;
+  $("#maps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dir);
   if (CFG.ig){ const u = "https://instagram.com/" + CFG.ig; for (const a of [$("#ig"), $("#fIg")]){ a.href = u; a.hidden = false; } $("#fIg").textContent = "@" + CFG.ig; }
-  if (CFG.wa){ const u = waLink("¡Hola! Vengo de la web de " + (CFG.nombre || "la tienda") + " y quería hacer una consulta."); for (const a of [$("#fab"), $("#fWa"), $("#waTop")]){ a.href = u; a.hidden = false; } }
+  if (CFG.wa){ const u = waLink("¡Hola! Vengo de la web de " + (CFG.nombre || "la tienda") + " y quería hacer una consulta."); for (const a of [$("#fab"), $("#fWa"), $("#waTop"), $("#waVisit")]){ a.href = u; a.hidden = false; } }
 }
 
 document.addEventListener("click", ev => {
