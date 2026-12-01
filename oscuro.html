@@ -146,6 +146,13 @@ main{padding-block:22px 80px}
 .det .btn{width:100%;min-height:50px;font-size:16px}
 .note{font-size:13px;color:var(--mute);margin:0}
 
+/* Recién llegados */
+.nuevos{padding-block:28px;border-bottom:1px solid var(--line)}
+.nh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.nh h2{font-size:clamp(22px,3vw,28px)}
+.nh a{font-weight:600;color:var(--yel);text-decoration:none;font-size:15px;white-space:nowrap}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.strip .card{flex:0 0 clamp(150px,18vw,200px);scroll-snap-align:start}
 /* Visit */
 .visit{padding-block:clamp(36px,6vw,72px);background:#111318;border-top:1px solid var(--line)}
 .visit .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
@@ -214,6 +221,13 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
  </div>
 </section>
 
+<section class="nuevos" id="nuevos" hidden>
+ <div class="wrap">
+  <div class="nh"><h2>Recién llegados</h2><a href="#catalogo" id="verNuevos">Ver todo lo nuevo →</a></div>
+  <div class="strip" id="strip"></div>
+ </div>
+</section>
+
 <div class="bar" id="catalogo">
  <div class="wrap">
   <div class="row">
@@ -233,7 +247,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
    <select id="fCat" aria-label="Condición o tipo"></select>
    <label class="chk"><input type="checkbox" id="fDisp">Solo disponibles</label>
    <select id="fOrd" aria-label="Ordenar">
-    <option value="dest">Destacados primero</option><option value="pa">Menor precio</option>
+    <option value="dest">Destacados primero</option><option value="nuevo">Más nuevos</option><option value="pa">Menor precio</option>
     <option value="pd">Mayor precio</option><option value="az">Nombre A–Z</option>
    </select>
    <button class="clear" id="clear" hidden>Limpiar filtros</button>
@@ -301,7 +315,7 @@ function parseCSV(t){
   return rows;
 }
 // Lee las columnas por nombre: se pueden agregar columnas nuevas sin romper nada
-const KEYS = ["visible","destacado","nombre","expansion","numero","rareza","idioma","condicion","precio","stock","foto","descripcion","tipo"];
+const KEYS = ["visible","destacado","nombre","expansion","numero","rareza","idioma","condicion","precio","stock","foto","descripcion","tipo","ingreso"];
 function toItems(rows, kind){
   if (!rows.length) return [];
   const head = rows[0].map(h => norm(h).replace(/\(.*?\)/g,"").trim());
@@ -309,7 +323,7 @@ function toItems(rows, kind){
   const g = (r,k) => idx[k] >= 0 ? (r[idx[k]] ?? "").trim() : "";
   return rows.slice(1).map((r,i) => ({
     id: kind + "-" + i, kind, nombre:g(r,"nombre"), expansion:g(r,"expansion"), numero:g(r,"numero"), rareza:g(r,"rareza"),
-    idioma:g(r,"idioma"), condicion:g(r,"condicion"), tipo:g(r,"tipo"), descripcion:g(r,"descripcion"),
+    idioma:g(r,"idioma"), condicion:g(r,"condicion"), tipo:g(r,"tipo"), descripcion:g(r,"descripcion"), ingreso:g(r,"ingreso"), orden:i,
     foto:img(g(r,"foto")), precio:num(g(r,"precio")), stock:num(g(r,"stock")),
     visible: g(r,"visible") === "" ? true : yes(g(r,"visible")), destacado: yes(g(r,"destacado"))
   })).filter(p => p.nombre && p.visible);
@@ -385,7 +399,7 @@ function render(){
     (!c || p.condicion === c || p.tipo === c) && (!d || p.stock > 0) &&
     (!q || norm([p.nombre,p.expansion,p.numero,p.rareza,p.tipo,p.idioma].join(" ")).includes(q)));
   const rank = p => (status(p) === "out" ? 2 : 0) - (p.destacado ? 1 : 0);
-  list.sort(o === "pa" ? (a,b) => a.precio - b.precio : o === "pd" ? (a,b) => b.precio - a.precio :
+  list.sort(o === "nuevo" ? nuevoPrimero : o === "pa" ? (a,b) => a.precio - b.precio : o === "pd" ? (a,b) => b.precio - a.precio :
             o === "az" ? (a,b) => a.nombre.localeCompare(b.nombre,"es") : (a,b) => rank(a) - rank(b));
   $("#count").textContent = list.length + (list.length === 1 ? " producto" : " productos");
   $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
@@ -415,6 +429,12 @@ function openItem(id){
   $("#sheet").classList.add("on"); document.body.style.overflow = "hidden"; $(".x").focus();
 }
 function closeItem(){ $("#sheet").classList.remove("on"); document.body.style.overflow = ""; }
+const nuevoPrimero = (a,b) => (b.ingreso || "").localeCompare(a.ingreso || "") || b.orden - a.orden;
+function nuevos(){
+  const lista = ALL.filter(p => p.stock > 0 && p.ingreso).sort(nuevoPrimero).slice(0, 10);
+  $("#nuevos").hidden = !lista.length;
+  $("#strip").innerHTML = lista.map(cardHTML).join("");
+}
 function hero(){
   const feat = ALL.filter(p => p.destacado && p.stock > 0);
   const pick = (feat.length ? feat : ALL.filter(p => p.stock > 0)).slice(0, 3);
@@ -439,6 +459,7 @@ document.addEventListener("click", ev => {
   if (ev.target.closest(".x") || ev.target === $("#sheet")) closeItem();
   const b = ev.target.closest(".tabs button"); if (b) setTab(b.dataset.t, false);
   const go = ev.target.closest(".cta a[href^='#s']"); if (go) { ev.preventDefault(); setTab(go.getAttribute("href").slice(1), true); }
+  if (ev.target.closest("#verNuevos")) { ev.preventDefault(); $("#fOrd").value = "nuevo"; setTab("todo", true); }
   if (ev.target.closest("#clear")) { $("#q").value = ""; for (const s of ["#fExp","#fIdi","#fCat"]) $(s).value = ""; $("#fDisp").checked = false; render(); }
 });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeItem(); });
@@ -454,7 +475,7 @@ async function load(){
     if (window.__DEMO__) $("#demo").hidden = false;
     CFG = Object.assign({umbral:2}, toConfig(parseCSV(c)));
     ALL = [...toItems(parseCSV(s), "singles"), ...toItems(parseCSV(l), "sellados")];
-    applyConfig(); hero(); setTab(location.hash.slice(1), false);
+    applyConfig(); hero(); nuevos(); setTab(location.hash.slice(1), false);
   } catch (err) {
     $("#count").textContent = "";
     $("#grid").innerHTML = '<div class="empty"><b>No pudimos cargar el catálogo</b>Revisa tu conexión y recarga la página. Si sigue fallando, escríbenos por Instagram.</div>';

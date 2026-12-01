@@ -16,6 +16,9 @@ function onOpen() {
     .addItem('Completar fotos ahora', 'completarFotos')
     .addItem('Activar fotos automáticas (cada 10 min)', 'activarAutomatico')
     .addItem('Desactivar fotos automáticas', 'desactivarAutomatico')
+    .addSeparator()
+    .addItem('Hacer respaldo ahora', 'respaldoAhora')
+    .addItem('Activar respaldo semanal', 'activarRespaldo')
     .addToUi();
 }
 
@@ -42,6 +45,7 @@ function completarFotos() {
     for (const nombreHoja of HOJAS) {
       const sh = ss.getSheetByName(nombreHoja);
       if (!sh) continue;
+      const colIngreso = asegurarIngreso_(sh);
       const datos = sh.getDataRange().getValues();
       if (datos.length < 2) continue;
       const col = columnas_(datos[0]);
@@ -53,6 +57,8 @@ function completarFotos() {
         const fila = datos[r];
         const nombre = String(fila[col.nombre]).trim();
         if (!nombre) continue;
+        // Fecha de ingreso (para "Recién llegados"): se anota sola la primera vez que se ve el producto
+        if (!String(fila[colIngreso] || '').trim()) sh.getRange(r + 1, colIngreso + 1).setValue(hoy_());
         const actual = String(fila[col.foto]).trim();
         const nota = notas[r][0] || '';
         const celda = sh.getRange(r + 1, col.foto + 1);
@@ -345,6 +351,7 @@ function appGuardar(p) {
   try {
     const sh = SpreadsheetApp.getActive().getSheetByName(p.hoja);
     if (!sh) throw new Error('No existe la pestaña ' + p.hoja);
+    asegurarIngreso_(sh);
     const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
     const c = colsTodas_(head);
     const nombre = String(p.nombre || '').trim();
@@ -355,6 +362,7 @@ function appGuardar(p) {
     set('expansion', p.expansion || ''); set('numero', p.numero || ''); set('rareza', p.rareza || '');
     set('idioma', p.idioma || ''); set('condicion', p.condicion || ''); set('tipo', p.tipo || '');
     set('precio', numero_(p.precio)); set('stock', numero_(p.stock)); set('descripcion', p.descripcion || '');
+    set('ingreso', hoy_());
 
     let nota = '';
     if (p.fotoBase64) {
@@ -410,7 +418,7 @@ function appActualizar(hoja, fila, nombre, cambios) {
 function colsTodas_(cabecera) {
   const h = cabecera.map(x => norm_(String(x).replace(/\(.*?\)/g, '')));
   const out = {};
-  ['visible', 'destacado', 'nombre', 'expansion', 'numero', 'rareza', 'idioma', 'condicion', 'precio', 'stock', 'foto', 'descripcion', 'tipo']
+  ['visible', 'destacado', 'nombre', 'expansion', 'numero', 'rareza', 'idioma', 'condicion', 'precio', 'stock', 'foto', 'descripcion', 'tipo', 'ingreso']
     .forEach(k => { out[k] = h.findIndex(x => x.indexOf(k) === 0); });
   return out;
 }
@@ -418,4 +426,50 @@ function colsTodas_(cabecera) {
 function numero_(v) {
   const d = String(v == null ? '' : v).replace(/[^\d]/g, '');
   return d ? Math.max(0, parseInt(d, 10)) : 0;
+}
+
+/* ---------- Fecha de ingreso ---------- */
+function hoy_() {
+  return Utilities.formatDate(new Date(), 'America/Santiago', 'yyyy-MM-dd');
+}
+
+function asegurarIngreso_(sh) {
+  const ultima = sh.getLastColumn();
+  const head = sh.getRange(1, 1, 1, ultima).getValues()[0];
+  const i = head.findIndex(x => norm_(x).indexOf('ingreso') === 0);
+  if (i >= 0) return i;
+  sh.getRange(1, ultima).copyTo(sh.getRange(1, ultima + 1), SpreadsheetApp.CopyPasteType.PASTE_FORMAT, false);
+  sh.getRange(1, ultima + 1).setValue('Ingreso');
+  sh.getRange(2, ultima + 1, Math.max(1, sh.getMaxRows() - 1), 1).setNumberFormat('@');
+  return ultima;
+}
+
+/* ---------- Respaldo semanal ---------- */
+const CARPETA_RESPALDOS = 'Respaldos tienda';
+
+function activarRespaldo() {
+  ScriptApp.getProjectTriggers().forEach(t => { if (t.getHandlerFunction() === 'respaldoSemanal') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('respaldoSemanal').timeBased().onWeekDay(ScriptApp.WeekDay.MONDAY).atHour(4).create();
+  respaldoSemanal();
+  SpreadsheetApp.getUi().alert('Listo. Cada lunes se guardará una copia del inventario en la carpeta "' + CARPETA_RESPALDOS +
+    '" de tu Drive. Se conservan las últimas 8 copias (2 meses).');
+}
+
+function respaldoAhora() {
+  respaldoSemanal();
+  SpreadsheetApp.getActive().toast('Copia guardada en la carpeta "' + CARPETA_RESPALDOS + '".', 'Respaldo', 6);
+}
+
+function respaldoSemanal() {
+  const ss = SpreadsheetApp.getActive();
+  const it = DriveApp.getFoldersByName(CARPETA_RESPALDOS);
+  const destino = it.hasNext() ? it.next() : DriveApp.createFolder(CARPETA_RESPALDOS);
+  DriveApp.getFileById(ss.getId()).makeCopy('Respaldo inventario ' + hoy_(), destino);
+  const copias = [];
+  const archivos = destino.getFiles();
+  while (archivos.hasNext()) {
+    const f = archivos.next();
+    if (f.getName().indexOf('Respaldo inventario ') === 0) copias.push(f);
+  }
+  copias.sort((a, b) => b.getDateCreated() - a.getDateCreated()).slice(8).forEach(f => f.setTrashed(true));
 }
