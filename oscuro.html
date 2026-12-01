@@ -308,7 +308,7 @@ function toItems(rows, kind){
   const idx = {}; for (const k of KEYS) idx[k] = head.findIndex(h => h.startsWith(k));
   const g = (r,k) => idx[k] >= 0 ? (r[idx[k]] ?? "").trim() : "";
   return rows.slice(1).map((r,i) => ({
-    id: kind[0]+i, kind, nombre:g(r,"nombre"), expansion:g(r,"expansion"), numero:g(r,"numero"), rareza:g(r,"rareza"),
+    id: kind + "-" + i, kind, nombre:g(r,"nombre"), expansion:g(r,"expansion"), numero:g(r,"numero"), rareza:g(r,"rareza"),
     idioma:g(r,"idioma"), condicion:g(r,"condicion"), tipo:g(r,"tipo"), descripcion:g(r,"descripcion"),
     foto:img(g(r,"foto")), precio:num(g(r,"precio")), stock:num(g(r,"stock")),
     visible: g(r,"visible") === "" ? true : yes(g(r,"visible")), destacado: yes(g(r,"destacado"))
