@@ -24,10 +24,11 @@
 .about h2{font-size:clamp(28px,4vw,40px);margin:0 0 14px}
 .about p{font-size:18px;color:var(--mute);margin:0 0 12px;max-width:52ch}
 .about p b{color:var(--ink)}
-.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
-.pill{padding:14px 16px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--mute)}
-.pill b{display:block;font-size:22px;line-height:1.15;color:var(--ink);margin-bottom:2px}
-@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.about img{aspect-ratio:4/3}.pills{grid-template-columns:1fr 1fr}.pill:last-child{grid-column:1/-1}}
+.cita{margin:22px 0 0;padding:18px 22px;border-left:4px solid var(--red);border-radius:4px 16px 16px 4px;background:var(--soft)}
+.cita p{font-size:16px;margin:0 0 8px;color:var(--ink);max-width:none}
+.cita p b{font-size:18px}
+.cita cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:10px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.about img{aspect-ratio:4/3}}
 /* Horario (vale para los dos temas) */
 .hours{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17px;font-weight:600;margin:0 0 6px}
 .hours svg{opacity:.7}
@@ -477,11 +478,12 @@ document.documentElement.dataset.tema=t;})();
    <h2>Sobre nosotros</h2>
    <p>Llevamos <b>más de 10 años</b> vendiendo cartas de distintos TCG, como <b>Magic, Pokémon y Mitos y Leyendas</b>.</p>
    <p>Somos una tienda con amplias referencias en la zona de San Felipe. Ven a conocernos o escríbenos: te ayudamos a encontrar lo que buscas.</p>
-   <div class="pills">
-    <div class="pill"><b>+10 años</b>vendiendo TCG</div>
-    <div class="pill"><b>3 juegos</b>Magic, Pokémon y Mitos y Leyendas</div>
-    <div class="pill"><b>Tienda física</b>en San Felipe</div>
-   </div>
+   <blockquote class="cita">
+    <p><b>¡Bienvenidos a nuestra nueva casa!</b></p>
+    <p>Hoy comenzamos una nueva etapa, siempre acompañados por nuestras queridas comunidades. Gracias por el apañe, la linda energía, las risas y el apoyo incondicional.</p>
+    <p>Sigamos construyendo espacios donde todas y todos disfruten del juego bonito.</p>
+    <cite>— Ilusiones Industriales, al abrir su nuevo local</cite>
+   </blockquote>
   </div>
  </div>
 </section>
