@@ -345,6 +345,26 @@ function appBuscarCartas(q) {
   return lista.filter(c => c && c.image).slice(0, 150).map(c => ({ id: c.id, nombre: c.name, num: c.localId, img: c.image }));
 }
 
+// Colecciones (sets) para agregar cartas eligiendo primero la colección. Lo más nuevo primero.
+function appSets() {
+  const cache = CacheService.getScriptCache();
+  const c = cache.get('sets');
+  if (c) return JSON.parse(c);
+  const d = json_('https://api.tcgdex.net/v2/en/sets') || [];
+  const lista = d.map(x => ({ id: x.id, nombre: x.name, total: x.cardCount ? (x.cardCount.official || x.cardCount.total || '') : '' })).reverse();
+  try { cache.put('sets', JSON.stringify(lista), 21600); } catch (e) {}
+  return lista;
+}
+
+function appSetCartas(id) {
+  const d = json_('https://api.tcgdex.net/v2/en/sets/' + encodeURIComponent(id));
+  if (!d || !d.cards) throw new Error('No encontré esa colección. Intenta de nuevo.');
+  return {
+    nombre: d.name, total: d.cardCount ? (d.cardCount.official || d.cardCount.total || '') : '',
+    cartas: d.cards.map(c => ({ id: c.id, nombre: c.name, num: c.localId, img: c.image || '' }))
+  };
+}
+
 function appCarta(id) {
   const d = json_('https://api.tcgdex.net/v2/en/cards/' + encodeURIComponent(id));
   if (!d) throw new Error('No encontré esa carta. Intenta de nuevo.');

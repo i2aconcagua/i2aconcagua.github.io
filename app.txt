@@ -35,6 +35,15 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)}
 .res button{border:0;background:#fff;border-radius:10px;padding:6px;cursor:pointer;text-align:center}
 .res img{width:100%;aspect-ratio:63/88;object-fit:contain;display:block}
 .res span{display:block;font-size:12px;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 14px}
+.seg button{flex:1;border:0;background:none;min-height:42px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute);cursor:pointer}
+.seg button.on{background:var(--ink);color:#fff}
+.sets{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.sets button{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:0;border-radius:12px;min-height:54px;padding:0 16px;font-weight:600;font-size:15px;text-align:left;cursor:pointer}
+.sets small{color:var(--mute);font-weight:500;white-space:nowrap}
+.colh{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:10px}
+.colh b{display:block}.colh span{font-size:13px;color:var(--mute)}.colh .link{padding:6px 0}
+.res .noimg2{aspect-ratio:63/88;display:grid;place-items:center;background:var(--bg);border-radius:6px;font-size:12px;color:var(--mute);padding:6px}
 .pick{display:flex;gap:14px;align-items:center;background:#fff;border-radius:var(--r);padding:12px;margin-bottom:4px}
 .pick img{width:84px;border-radius:6px}
 .pick b{display:block;font-size:17px}.pick span{color:var(--mute);font-size:14px}
@@ -77,10 +86,25 @@ nav button.on{color:var(--ink);background:var(--bg)}
  <section class="view on" id="v-carta">
   <div id="c-buscar">
    <h2>Agregar carta</h2>
-   <p class="hint">Busca por el nombre del Pokémon y elige la carta por su foto.</p>
-   <div class="row"><input id="cq" placeholder="Ej: Sylveon ex" autocomplete="off"><input id="cn" placeholder="N° (opcional)" inputmode="numeric" style="flex:.55"></div>
-   <button class="btn" id="cBuscar">Buscar</button>
-   <div id="cRes"></div>
+   <div class="seg" id="cModo"><button class="on" data-m="nombre">Por nombre</button><button data-m="col">Por colección</button></div>
+   <div id="m-nombre">
+    <p class="hint">Busca por el nombre del Pokémon y elige la carta por su foto.</p>
+    <div class="row"><input id="cq" placeholder="Ej: Sylveon ex" autocomplete="off"><input id="cn" placeholder="N° (opcional)" inputmode="numeric" style="flex:.55"></div>
+    <button class="btn" id="cBuscar">Buscar</button>
+    <div id="cRes"></div>
+   </div>
+   <div id="m-col" hidden>
+    <div id="colElegir">
+     <p class="hint">Elige la colección (en inglés, como sale en el sobre) y verás todas sus cartas.</p>
+     <input id="sq" placeholder="Ej: Fates Collide" autocomplete="off">
+     <div class="sets" id="sList"><div class="load">Cargando colecciones…</div></div>
+    </div>
+    <div id="colCartas" hidden>
+     <div class="colh"><div><b id="sNom"></b><span id="sInfo"></span></div><button class="link" id="sCambiar">Cambiar</button></div>
+     <input id="sf" placeholder="Filtrar por nombre o número" autocomplete="off">
+     <div id="sRes"></div>
+    </div>
+   </div>
    <button class="link" id="cManual">¿No aparece? Ingresarla a mano</button>
   </div>
   <div id="c-form" hidden>
@@ -190,13 +214,53 @@ async function buscar(){
   try {
     let r = await run("appBuscarCartas", q);
     if (n) r = r.filter(c => digits(c.num) === n);
-    $("#cRes").innerHTML = r.length ? '<div class="res">' + r.map(c => '<button data-id="' + esc(c.id) + '"><img loading="lazy" src="' + esc(c.img) + '/low.webp" alt=""><span>' + esc(c.nombre) + ' · ' + esc(c.num) + '</span></button>').join("") + '</div>'
+    $("#cRes").innerHTML = r.length ? '<div class="res">' + r.map(cartaBtn).join("") + '</div>'
       : '<div class="load">No encontré cartas con ese nombre' + (n ? " y número" : "") + '. Prueba solo con el nombre del Pokémon.</div>';
   } catch (e) { $("#cRes").innerHTML = ""; toast("No se pudo buscar: " + e.message, true); }
 }
+const normT = v => String(v || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+function cartaBtn(c){
+  return '<button data-id="' + esc(c.id) + '">' + (c.img ? '<img loading="lazy" src="' + esc(c.img) + '/low.webp" alt="">' : '<div class="noimg2">Sin foto</div>') +
+    '<span>' + esc(c.nombre) + ' · ' + esc(c.num) + '</span></button>';
+}
 $("#cBuscar").onclick = buscar;
+// Modo: por nombre o por colección
+let SETS = null, SET = null;
+document.querySelectorAll("#cModo button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#cModo button").forEach(x => x.classList.toggle("on", x === b));
+  $("#m-nombre").hidden = b.dataset.m !== "nombre"; $("#m-col").hidden = b.dataset.m !== "col";
+  if (b.dataset.m === "col") cargarSets();
+});
+async function cargarSets(){
+  if (SETS) return pintarSets();
+  try { SETS = await run("appSets"); pintarSets(); }
+  catch (e) { $("#sList").innerHTML = '<div class="load">No pude cargar las colecciones: ' + esc(e.message) + '</div>'; }
+}
+function pintarSets(){
+  const q = normT($("#sq").value.trim());
+  const l = SETS.filter(x => !q || normT(x.nombre).includes(q)).slice(0, q ? 40 : 15);
+  $("#sList").innerHTML = l.length ? (q ? "" : '<div class="hint" style="margin:4px 0 0">Las más nuevas:</div>') +
+    l.map(x => '<button data-set="' + esc(x.id) + '"><span>' + esc(x.nombre) + '</span><small>' + (x.total ? esc(x.total) + " cartas" : "") + '</small></button>').join("")
+    : '<div class="load">No encontré esa colección. Escríbela en inglés, como sale en el sobre.</div>';
+}
+$("#sq").oninput = () => SETS && pintarSets();
+$("#sList").onclick = async e => {
+  const b = e.target.closest("[data-set]"); if (!b) return;
+  $("#colElegir").hidden = true; $("#colCartas").hidden = false; scrollTo(0, 0);
+  $("#sNom").textContent = b.querySelector("span").textContent; $("#sInfo").textContent = "Cargando cartas…"; $("#sRes").innerHTML = ""; $("#sf").value = "";
+  try { SET = await run("appSetCartas", b.dataset.set); $("#sInfo").textContent = SET.cartas.length + " cartas"; pintarSet(); }
+  catch (err) { $("#sInfo").textContent = ""; toast(err.message, true); }
+};
+function pintarSet(){
+  if (!SET) return;
+  const q = normT($("#sf").value.trim()), n = /^\d+$/.test(q) ? parseInt(q, 10) : 0;
+  const l = SET.cartas.filter(c => !q || (n ? digits(c.num) === n : normT(c.nombre).includes(q)));
+  $("#sRes").innerHTML = l.length ? '<div class="res">' + l.map(cartaBtn).join("") + '</div>' : '<div class="load">Ninguna carta coincide.</div>';
+}
+$("#sf").oninput = pintarSet;
+$("#sCambiar").onclick = () => { $("#colCartas").hidden = true; $("#colElegir").hidden = false; };
 $("#cq").onkeydown = $("#cn").onkeydown = e => { if (e.key === "Enter") buscar(); };
-$("#cRes").onclick = async e => {
+$("#cRes").onclick = $("#sRes").onclick = async e => {
   const b = e.target.closest("[data-id]"); if (!b) return;
   b.style.opacity = .4;
   try { carta = await run("appCarta", b.dataset.id); abrirForm(carta); }

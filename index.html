@@ -5,68 +5,278 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ilusiones Industriales · TCG</title>
 <meta name="description" content="Catálogo de singles y producto sellado Pokémon TCG. Consulta por WhatsApp.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="Ilusiones Industriales · San Felipe">
+<meta property="og:description" content="Singles y producto sellado Pokémon TCG. Revisa precios y stock, y consulta por WhatsApp.">
+<meta property="og:image" content="https://i2aconcagua.github.io/og.png">
+<meta property="og:url" content="https://i2aconcagua.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: a small card shop's lit display case at night — confident, clean, collector-grade.
-   IDEA: the page behaves like a card binder / shop vitrine: every product sits in a sleeve.
-   PICTURE: the featured products fanned out like a hand of cards, with a holo-foil sheen.
-   COLOUR and TYPE: graphite dominant, electric yellow support, signal red accent; Sora titles, Inter text.
-   LAYOUT: dark showcase band on top, sticky search/filter bar, binder grid, sheet for details. */
-:root{color-scheme:light dark;
- --bg:light-dark(#f4f3ef,#0e1014);--panel:light-dark(#ffffff,#171a21);--ink:light-dark(#14161b,#eef0f4);
- --mute:light-dark(#5b606b,#9ba2af);--line:light-dark(#e2dfd8,#272b34);--soft:light-dark(#ebe9e3,#1d2129);
- --hero:#111318;--yel:#ffcb05;--red:#e8380f;--wa:#1faa59;--r:14px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="tema-base">
+/* Switch de apariencia (sol = claro, luna = oscuro); vale para los dos temas */
+.theme{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.12)}
+.theme button{width:38px;height:38px;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;opacity:.55;transition:background .25s,opacity .25s,transform .25s}
+.theme button svg{width:22px;height:22px}
+.theme button[aria-pressed=true]{opacity:1;background:rgba(255,255,255,.9);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.theme button:hover{opacity:1;transform:rotate(-12deg)}
+@media(max-width:600px){.theme button{width:34px;height:34px}}
+</style>
+<style id="tema-claro">
+/* VOICE: a clean, modern local card shop online — bright, ordered, trustworthy, photos first.
+   IDEA: a collector's binder page: white sheet, every product sits in its own soft-grey sleeve.
+   PICTURE: the featured products as a large mosaic of sleeves under the title (scroller on phones).
+   COLOUR and TYPE: white and soft grey dominant, ink black, signal red accent, holo shimmer only on card hover;
+   Plus Jakarta Sans titles, Inter text.
+   LAYOUT: slim top bar, hero (title left, featured mosaic right), sticky catalog bar, grid, sheet for details. */
+:root{color-scheme:light;--bg:#ffffff;--soft:#f4f4f1;--soft2:#ecebe6;--ink:#121317;--mute:#62666f;--line:#e6e4de;
+ --red:#e3350d;--red2:#fff0eb;--amber:#a86a00;--amberbg:#fff4d6;--wa:#1c9c52;--r:16px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;margin:0;line-height:1.08;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+svg.i{width:18px;height:18px;flex:none}
+
+/* Top bar */
+.top{border-bottom:1px solid var(--line);background:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{width:44px;height:44px;object-fit:contain;flex:none}
+.brand small{display:block;font:500 13px/1.2 Inter,sans-serif;color:var(--mute)}
+.brand .bn{overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.acts{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;
+ font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s}
+.btn.ink{background:var(--ink);color:#fff}.btn.ink:hover{background:#2a2c33}
+.btn.line{border-color:var(--line);background:var(--bg)}.btn.line:hover{border-color:#cfccc4}
+.btn.wa{background:var(--wa);color:#fff}.btn.wa:hover{background:#178746}
+.btn.ic{width:44px;padding:0}
+
+/* Hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--red);background:var(--red2);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(34px,5vw,52px);margin:16px 0 14px}
+.hero p{color:var(--mute);margin:0 0 24px;max-width:44ch;font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:26px;font-size:14px;color:var(--mute)}
+.facts span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.facts b{color:var(--ink)}
+.feat{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:clamp(320px,38vw,460px)}
+.fc{position:relative;border:0;padding:0;border-radius:var(--r);background:var(--soft);overflow:hidden;cursor:pointer;text-align:left;display:flex;flex-direction:column}
+.fc:first-child{grid-row:span 2}
+.fc .ph-wrap{position:relative;flex:1;display:grid;place-items:center;overflow:hidden}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;padding:14px 14px 4px;transition:transform .4s ease}
+.fc:hover img{transform:scale(1.04)}
+.fc .cap{display:flex;flex-direction:column;gap:2px;padding:10px 14px 14px}
+.fc .cap b{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fc .cap span{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;white-space:nowrap}
+.fc:first-child .cap b{font-size:18px}.fc:first-child .cap span{font-size:20px}
+
+/* Catalog bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;flex-direction:column;gap:10px;padding-block:12px}
+.row{display:flex;gap:12px;align-items:center}
+.tabs{display:flex;gap:4px;flex:none}
+.tabs button{border:0;background:none;min-height:44px;padding:0 14px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;color:var(--mute)}
+.tabs button:hover{color:var(--ink);background:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.tabs small{font-weight:500;opacity:.7;margin-left:4px}
+.search{flex:1;position:relative}
+.search input{width:100%;min-height:46px;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:0 16px 0 44px;font-size:16px;outline:0}
+.search input:focus{background:#fff;border-color:var(--ink)}
+.search svg{position:absolute;left:16px;top:50%;translate:0 -50%;color:var(--mute)}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filters select,.chk{flex:none;min-height:40px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font-size:14px;font-weight:500;cursor:pointer}
+.filters select.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.chk{display:flex;align-items:center;gap:8px;user-select:none}
+.chk input{width:16px;height:16px;accent-color:var(--ink);margin:0}
+.clear{flex:none;border:0;background:none;font-size:14px;font-weight:600;color:var(--red);cursor:pointer;padding:0 8px;min-height:40px}
+
+/* Grid */
+main{padding-block:22px 90px}
+.count{font-size:14px;color:var(--mute);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px 18px}
+.card{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;text-align:left;gap:10px}
+.pic{position:relative;aspect-ratio:4/5;background:var(--soft);border-radius:var(--r);overflow:hidden;display:grid;place-items:center;transition:background .25s}
+.card:hover .pic{background:var(--soft2)}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;mix-blend-mode:multiply;transition:transform .35s ease}
+.card:hover .pic img{transform:translateY(-4px) scale(1.02)}
+.holo::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:soft-light;transition:opacity .3s;
+ background:linear-gradient(115deg,transparent 25%,rgba(255,90,180,.55) 40%,rgba(80,210,255,.55) 50%,rgba(255,230,90,.55) 60%,transparent 75%);background-size:250% 250%}
+.card:hover .holo::after{opacity:1;animation:foil 1.8s ease-in-out infinite}
+@keyframes foil{0%{background-position:100% 0}100%{background-position:0 100%}}
+.ph{position:absolute;inset:10px;border-radius:10px;display:grid;place-items:center;padding:14px;text-align:center;border:1.5px dashed #d6d3cb;color:var(--mute)}
+.ph b{display:block;font-family:"Plus Jakarta Sans",sans-serif;font-size:15px;line-height:1.25;color:var(--ink)}
+.ph small{display:block;margin-top:6px;font-size:12px}
+.badges{position:absolute;top:10px;left:10px;right:10px;display:flex;flex-wrap:wrap;gap:4px;z-index:1}
+.badge{flex:none;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.b-out{background:var(--ink);color:#fff}.b-low{color:var(--amber);background:var(--amberbg)}.b-feat{color:var(--red)}
+.card.out .pic img{filter:grayscale(1);opacity:.45}
+.info{display:flex;flex-direction:column;gap:4px;padding:0 2px}
+.meta{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info h3{font-size:16px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.price{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
+.card.out .price{color:var(--mute)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.chip{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.empty{grid-column:1/-1;text-align:center;padding:56px 16px;color:var(--mute);background:var(--soft);border-radius:var(--r)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.sk{aspect-ratio:4/6;border-radius:var(--r);background:linear-gradient(90deg,var(--soft),#fafaf8,var(--soft));background-size:200% 100%;animation:sk 1.2s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* Detail sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(18,19,23,.45);padding:16px}
+.sheet.on{display:flex}
+.box{background:#fff;border-radius:22px;width:min(900px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.box .pic{aspect-ratio:auto;min-height:420px;border-radius:0}
+.box .pic img{padding:28px}
+.det{padding:30px 28px;display:flex;flex-direction:column;gap:16px}
+.det .meta{white-space:normal}
+.det h2{font-size:clamp(24px,3vw,32px);padding-right:44px}
+.x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;z-index:2}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);margin:0;font-size:15px;border-top:1px solid var(--line)}
+.spec dt,.spec dd{padding:9px 0;border-bottom:1px solid var(--line);margin:0}
+.spec dt{color:var(--mute);padding-right:20px}.spec dd{font-weight:600;text-align:right}
+.desc{margin:0;color:var(--mute);font-size:15px}
+.buy{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.big{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:32px;white-space:nowrap;line-height:1}
+.stat{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.stat::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.stat.ok{color:var(--wa)}.stat.low{color:var(--amber)}.stat.out{color:var(--mute)}
+.det .btn{width:100%;min-height:52px;font-size:16px}
+.note{font-size:13px;color:var(--mute);margin:-6px 0 0;text-align:center}
+
+/* Recién llegados */
+.nuevos{padding-block:4px 30px}
+.nh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.nh h2{font-size:clamp(22px,3vw,28px)}
+.nh a{font-weight:600;color:var(--red);text-decoration:none;font-size:15px;white-space:nowrap}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.strip .card{flex:0 0 clamp(150px,18vw,200px);scroll-snap-align:start}
+/* Visit */
+.visit{padding-block:clamp(36px,6vw,72px);border-top:1px solid var(--line)}
+.visit .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.visit img{width:clamp(140px,20vw,220px);height:auto}
+.visit h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
+.addr{display:flex;gap:10px;align-items:flex-start;font-size:18px;font-weight:600;margin:0 0 6px}
+.addr svg{margin-top:4px;color:var(--red)}
+.visit p.sub{color:var(--mute);margin:0 0 22px}
+.ship{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:16px 18px;border-radius:14px;background:var(--soft);max-width:600px}
+.ship svg{width:24px;height:24px;color:var(--red);margin-top:2px}
+.ship h3{font-size:17px;margin:0 0 4px}.ship p{margin:0;color:var(--mute)}.ship b{color:var(--ink)}
+/* Footer + floating */
+footer{background:var(--soft);padding-block:36px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer strong{display:block;color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;font-size:16px;margin-bottom:4px}
+footer .links{display:flex;gap:10px;flex-wrap:wrap}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 10px 24px rgba(28,156,82,.35)}
+.demo{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:6px 12px}
+
+@media(max-width:860px){
+ .hero .wrap{grid-template-columns:1fr}
+ .feat{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(4vw,16px));padding-inline:max(4vw,16px);scrollbar-width:none}
+ .feat::-webkit-scrollbar{display:none}
+ .fc{flex:0 0 72%;scroll-snap-align:start;height:340px}
+ .box{grid-template-columns:1fr}.box .pic{min-height:280px;max-height:44vh}
+ .sheet{align-items:flex-end;padding:0}.box{border-radius:22px 22px 0 0;max-height:92vh}
+}
+@media(max-width:600px){
+ .visit .wrap{grid-template-columns:1fr;justify-items:start}.visit img{width:120px}
+ .top .btn.wa span{display:none}.top .btn.wa{width:44px;padding:0}
+ .row{flex-direction:column;align-items:stretch}.tabs{justify-content:space-between}.tabs button{flex:1}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+ .info h3{font-size:15px}.price{font-size:17px}.chips{display:none}
+ .det{padding:24px 20px}
+ .fab{width:56px;height:56px;padding:0}.fab span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style id="tema-oscuro" media="not all">
+/* VOICE: a small card shop's lit display case at night — confident, collector-grade.
+   IDEA: a vitrine: dark glass, every product in a lit sleeve; the shop's black-and-white crest glows in white.
+   PICTURE: the featured products fanned out like a hand of cards with a holo-foil sheen.
+   COLOUR and TYPE: graphite dominant, electric yellow support, signal red accent; Plus Jakarta Sans titles, Inter text.
+   LAYOUT: dark top bar, showcase band (title left, fan right), sticky catalog bar, panel grid, sheet for details. */
+:root{color-scheme:dark;--bg:#0e1014;--panel:#171a21;--soft:#1d2129;--ink:#eef0f4;--mute:#9ba2af;--line:#272b34;
+ --yel:#ffcb05;--red:#e8380f;--wa:#1faa59;--r:14px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
 button,input,select{font:inherit;color:inherit}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+svg.i{width:18px;height:18px;flex:none}
+.logo,.visit img{filter:invert(1)}
+
+/* Top bar */
+.top{background:#0a0b0f;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:18px;text-decoration:none;white-space:nowrap;overflow:hidden}
+.logo{width:44px;height:44px;object-fit:contain;flex:none}
+.brand small{display:block;font:500 13px/1.2 Inter,sans-serif;color:var(--mute)}
+.brand .bn{overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.acts{display:flex;align-items:center;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;
+ font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.ink{background:var(--yel);color:#141414}
+.btn.line{border-color:#3a3f4b;background:transparent;color:var(--ink)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.ic{width:44px;padding:0}
 
 /* Showcase */
-.hero{background:var(--hero);color:#f3f4f7;position:relative;overflow:hidden}
+.hero{background:#111318;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:70vw;height:70vw;max-width:760px;max-height:760px;
  background:radial-gradient(closest-side,rgba(255,203,5,.16),transparent 70%);pointer-events:none}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(28px,5vw,64px)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:#c9ccd4}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(232,56,15,.18)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(28px,5vw,64px)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#c9ccd4}
+.kicker::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(232,56,15,.18)}
 .hero h1{font-size:clamp(34px,5.4vw,52px);margin:14px 0 12px}
 .hero p{color:#b8bcc6;margin:0 0 22px;max-width:46ch}
 .cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid transparent;
- font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn.y{background:var(--yel);color:#141414}.btn.o{border-color:#3a3f4b;color:#eef0f4;background:transparent}
-.btn.w{background:var(--wa);color:#fff}
-.btn svg{width:18px;height:18px}
-.fan{position:relative;height:clamp(250px,32vw,380px)}
-.fan .pc{position:absolute;top:50%;left:50%;width:clamp(140px,17vw,210px);aspect-ratio:63/88;border-radius:12px;overflow:hidden;
- box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);background:#1c1f27;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.fan .pc:nth-child(1){transform:translate(-115%,-46%) rotate(-12deg)}
-.fan .pc:nth-child(2){transform:translate(-50%,-54%);z-index:2}
-.fan .pc:nth-child(3){transform:translate(15%,-46%) rotate(12deg)}
-.fan:hover .pc:nth-child(1){transform:translate(-128%,-46%) rotate(-15deg)}
-.fan:hover .pc:nth-child(3){transform:translate(28%,-46%) rotate(15deg)}
-.fan-tag{position:absolute;left:0;bottom:0;font-size:13px;color:#9ba2af}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px;font-size:14px;color:var(--mute)}
+.facts span{white-space:nowrap}.facts b{color:var(--yel)}
+.feat{position:relative;height:clamp(250px,32vw,380px)}
+.fc{position:absolute;top:50%;left:50%;width:clamp(140px,17vw,210px);aspect-ratio:63/88;border-radius:12px;overflow:hidden;border:0;padding:0;cursor:pointer;
+ box-shadow:0 24px 48px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);background:#1c1f27;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fc .ph-wrap{position:absolute;inset:0}.fc .cap{display:none}
+.fc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.fc:nth-child(1){transform:translate(-115%,-46%) rotate(-12deg)}
+.fc:nth-child(2){transform:translate(-50%,-54%);z-index:2}
+.fc:nth-child(3){transform:translate(15%,-46%) rotate(12deg)}
+.fc:only-child{transform:translate(-50%,-50%)}
+.feat:hover .fc:nth-child(1){transform:translate(-128%,-46%) rotate(-15deg)}
+.feat:hover .fc:nth-child(3){transform:translate(28%,-46%) rotate(15deg)}
+.fc::after,.card:hover .pic::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.35;
+ background:linear-gradient(115deg,transparent 30%,rgba(255,120,200,.5) 42%,rgba(120,220,255,.5) 50%,rgba(255,240,120,.5) 58%,transparent 70%);
+ background-size:250% 250%;animation:foil 2.4s ease-in-out infinite}
+@keyframes foil{0%{background-position:100% 0}100%{background-position:0 100%}}
 
-/* Toolbar */
-.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+/* Catalog bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(14,16,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;flex-direction:column;gap:10px;padding-block:12px}
 .row{display:flex;gap:10px;align-items:center}
 .tabs{display:flex;background:var(--soft);border-radius:999px;padding:4px;flex:none}
 .tabs button{border:0;background:none;min-height:38px;padding:0 16px;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;color:var(--mute)}
 .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs small{font-weight:500;opacity:.7;margin-left:4px}
 .search{flex:1;position:relative}
-.search input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:0 16px 0 42px;font-size:16px}
-.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;width:18px;height:18px;color:var(--mute)}
+.search input{width:100%;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:0 16px 0 42px;font-size:16px;outline:0}
+.search input:focus{border-color:var(--yel)}
+.search svg{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--mute)}
 .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .filters::-webkit-scrollbar{display:none}
 .filters select,.chk{flex:none;min-height:40px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:0 12px;font-size:15px;cursor:pointer}
+.filters select.on{border-color:var(--yel);color:var(--yel)}
 .chk{display:flex;align-items:center;gap:8px;user-select:none}
-.chk input{width:18px;height:18px;accent-color:var(--red);margin:0}
+.chk input{width:18px;height:18px;accent-color:var(--yel);margin:0}
+.clear{flex:none;border:0;background:none;font-size:14px;font-weight:600;color:var(--yel);cursor:pointer;padding:0 8px;min-height:40px}
 
 /* Grid */
 main{padding-block:22px 80px}
@@ -74,97 +284,143 @@ main{padding-block:22px 80px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;display:flex;flex-direction:column;
  transition:transform .25s ease,box-shadow .25s ease;text-align:left;padding:0}
-.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
 .pic{position:relative;aspect-ratio:4/5;background:var(--soft);display:grid;place-items:center;overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:contain;padding:10px}
-.card:hover .pic::after,.pc::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;opacity:.35;
- background:linear-gradient(115deg,transparent 30%,rgba(255,120,200,.5) 42%,rgba(120,220,255,.5) 50%,rgba(255,240,120,.5) 58%,transparent 70%);
- background-size:250% 250%;animation:foil 2.4s ease-in-out infinite}
-@keyframes foil{0%{background-position:100% 0}100%{background-position:0 100%}}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px}
 .ph{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;
  background:radial-gradient(circle at 30% 20%,rgba(255,203,5,.22),transparent 45%),radial-gradient(circle at 80% 90%,rgba(232,56,15,.2),transparent 45%),
  repeating-linear-gradient(135deg,#1b1e26 0 10px,#20242d 10px 20px);color:#e9ebf0}
-.ph b{font-family:Sora,sans-serif;font-size:15px;line-height:1.2;display:block}
+.ph b{font-family:"Plus Jakarta Sans",sans-serif;font-size:15px;line-height:1.2;display:block}
 .ph small{display:block;margin-top:6px;font-size:12px;color:#aab0bc}
-.badges{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px}
+.badges{position:absolute;top:8px;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px;z-index:1}
 .badge{flex:none;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
 .b-out{background:#3b3f48;color:#fff}.b-low{background:var(--yel);color:#141414}.b-feat{background:var(--red);color:#fff}
 .card.out .pic img,.card.out .ph{filter:grayscale(1);opacity:.55}
 .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .info h3{font-size:16px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .meta{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chips{display:flex;flex-wrap:wrap;gap:5px}
-.chip{font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--mute);white-space:nowrap}
-.price{margin-top:auto;padding-top:4px;font-family:Sora,sans-serif;font-weight:700;font-size:19px;white-space:nowrap}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
+.price{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:19px;white-space:nowrap}
 .card.out .price{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.chip{font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;background:var(--soft);color:var(--mute);white-space:nowrap}
 .empty{grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--mute)}
 .empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
 .sk{aspect-ratio:4/6.2;border-radius:var(--r);background:linear-gradient(90deg,var(--soft),var(--panel),var(--soft));background-size:200% 100%;animation:sk 1.2s linear infinite}
 @keyframes sk{to{background-position:-200% 0}}
 
 /* Detail sheet */
-.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(8,9,12,.62);padding:16px}
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(8,9,12,.7);padding:16px}
 .sheet.on{display:flex}
 .box{background:var(--panel);border-radius:18px;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);position:relative}
-.box .pic{aspect-ratio:auto;min-height:360px}
+.box .pic{aspect-ratio:auto;min-height:380px}
 .box .pic img{padding:22px}
 .det{padding:26px 24px;display:flex;flex-direction:column;gap:14px}
-.det h2{font-size:clamp(24px,3vw,32px);padding-right:40px}
-.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;font-size:22px;line-height:1;z-index:2}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
-dt{color:var(--mute)}dd{margin:0;font-weight:500}
+.det .meta{white-space:normal}
+.det h2{font-size:clamp(24px,3vw,32px);padding-right:44px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;display:grid;place-items:center;z-index:2}
+.spec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:15px}
+.spec dt{color:var(--mute)}.spec dd{margin:0;font-weight:500}
 .desc{margin:0;color:var(--mute);font-size:15px}
-.big{font-family:Sora,sans-serif;font-weight:700;font-size:30px;white-space:nowrap}
+.buy{display:flex;flex-direction:column;gap:4px}
+.big{font-family:"Plus Jakarta Sans",sans-serif;font-weight:800;font-size:30px;white-space:nowrap}
 .stat{font-size:14px;font-weight:600}
-.stat.ok{color:var(--wa)}.stat.low{color:#b88a00}.stat.out{color:var(--mute)}
+.stat.ok{color:var(--wa)}.stat.low{color:var(--yel)}.stat.out{color:var(--mute)}
 .det .btn{width:100%;min-height:50px;font-size:16px}
 .note{font-size:13px;color:var(--mute);margin:0}
 
-/* Floating + footer */
-.fab{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+/* Recién llegados */
+.nuevos{padding-block:28px;border-bottom:1px solid var(--line)}
+.nh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.nh h2{font-size:clamp(22px,3vw,28px)}
+.nh a{font-weight:600;color:var(--yel);text-decoration:none;font-size:15px;white-space:nowrap}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.strip .card{flex:0 0 clamp(150px,18vw,200px);scroll-snap-align:start}
+/* Visit */
+.visit{padding-block:clamp(36px,6vw,72px);background:#111318;border-top:1px solid var(--line)}
+.visit .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.visit img{width:clamp(140px,20vw,220px);height:auto}
+.visit h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
+.addr{display:flex;gap:10px;align-items:flex-start;font-size:18px;font-weight:600;margin:0 0 6px}
+.addr svg{margin-top:4px;color:var(--yel)}
+.visit p.sub{color:var(--mute);margin:0 0 22px}
+
+.ship{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:16px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);max-width:600px}
+.ship svg{width:24px;height:24px;color:var(--yel);margin-top:2px}
+.ship h3{font-size:17px;margin:0 0 4px}.ship p{margin:0;color:var(--mute)}.ship b{color:var(--ink)}
+/* Footer + floating */
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer a{text-decoration:none;font-weight:600;color:var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer strong{display:block;color:var(--ink);font-family:"Plus Jakarta Sans",sans-serif;font-size:16px;margin-bottom:4px}
+footer .links{display:flex;gap:10px;flex-wrap:wrap}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .demo{background:var(--yel);color:#141414;font-size:13px;text-align:center;padding:6px 12px;font-weight:500}
 
 @media(max-width:760px){
  .hero .wrap{grid-template-columns:1fr;gap:8px}
- .fan{order:2;height:230px}.cta{order:3}
- .fan .pc{width:128px}
+ .feat{height:230px}.fc{width:128px}
  .box{grid-template-columns:1fr}.box .pic{min-height:260px;max-height:46vh}
  .sheet{align-items:flex-end;padding:0}.box{border-radius:18px 18px 0 0;max-height:92vh}
 }
 @media(max-width:600px){
+ .visit .wrap{grid-template-columns:1fr;justify-items:start}.visit img{width:120px}
+ .top .btn.wa span{display:none}.top .btn.wa{width:44px;padding:0}
  .row{flex-direction:column;align-items:stretch}.tabs{align-self:stretch}.tabs button{flex:1}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .info{padding:10px}.info h3{font-size:15px}.price{font-size:17px}
+ .info{padding:10px}.info h3{font-size:15px}.price{font-size:17px}.chips{display:none}
  .fab span{display:none}.fab{width:56px;height:56px;padding:0}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<script>
+// Aplica el tema guardado (o el del teléfono) antes de dibujar la página, para que no parpadee
+(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}
+if(t!=="claro"&&t!=="oscuro")t=matchMedia("(prefers-color-scheme: dark)").matches?"oscuro":"claro";
+document.getElementById("tema-claro").media=t==="oscuro"?"not all":"all";
+document.getElementById("tema-oscuro").media=t==="oscuro"?"all":"not all";
+document.documentElement.dataset.tema=t;})();
+</script>
 </head>
 <body>
-<div class="demo" id="demo" hidden>Vista previa con productos de ejemplo. La página publicada leerá tu planilla real.</div>
+<div class="demo" id="demo" hidden>Vista previa con productos de ejemplo. La página publicada lee tu planilla real.</div>
 
-<header class="hero">
+<header class="top">
  <div class="wrap">
-  <div>
-   <div class="brand"><span class="dot"></span><span>Pokémon TCG · Chile</span></div>
-   <h1 id="name">Ilusiones Industriales</h1>
-   <p id="tag">Singles y producto sellado Pokémon TCG</p>
-   <div class="cta">
-    <a class="btn y" href="#singles">Ver singles</a>
-    <a class="btn o" href="#sellados">Ver sellados</a>
-    <a class="btn o" id="ig" href="#" target="_blank" rel="noopener" hidden>
-     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-     <span id="igName">Instagram</span></a>
-   </div>
+  <a class="brand" href="#"><img class="logo" src="logo.png" alt="Logo I² San Felipe"><span class="bn"><span id="name">Ilusiones Industriales</span><small>San Felipe</small></span></a>
+  <div class="acts">
+   <div class="theme" role="group" aria-label="Apariencia de la página"><button type="button" data-tema="claro" aria-label="Modo claro" title="Modo claro"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#f08a24"/></linearGradient></defs><circle cx="12" cy="12" r="4.6" fill="url(#gs)"/><g stroke="#f5a623" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg></button><button type="button" data-tema="oscuro" aria-label="Modo oscuro" title="Modo oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc8f2"/><stop offset="1" stop-color="#3f7fd0"/></linearGradient></defs><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" fill="url(#gm)"/><circle cx="17.6" cy="5.2" r="1.1" fill="#7cc8f2"/><circle cx="20.4" cy="8.6" r=".7" fill="#7cc8f2"/></svg></button></div>
+   <a class="btn line ic" id="ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" hidden>
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+   <a class="btn wa" id="waTop" href="#" target="_blank" rel="noopener" hidden>
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg><span>Escríbenos</span></a>
   </div>
-  <div class="fan" id="fan" aria-label="Productos destacados"></div>
  </div>
 </header>
 
-<div class="bar">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="kicker">Tienda TCG · San Felipe</span>
+   <h1 id="tag">Singles y producto sellado Pokémon TCG</h1>
+   <p>Tenemos stock actualizado al día. Si te interesa algo, puedes clickear en el producto y preguntarnos.</p>
+   <div class="cta">
+    <a class="btn ink" href="#singles">Ver singles</a>
+    <a class="btn line" href="#sellados">Ver sellados</a>
+   </div>
+   <div class="facts" id="facts"></div>
+  </div>
+  <div class="feat" id="feat" aria-label="Productos destacados"></div>
+ </div>
+</section>
+
+<section class="nuevos" id="nuevos" hidden>
+ <div class="wrap">
+  <div class="nh"><h2>Recién llegados</h2><a href="#catalogo" id="verNuevos">Ver todo lo nuevo →</a></div>
+  <div class="strip" id="strip"></div>
+ </div>
+</section>
+
+<div class="bar" id="catalogo">
  <div class="wrap">
   <div class="row">
    <div class="tabs" role="tablist">
@@ -173,7 +429,7 @@ footer a{text-decoration:none;font-weight:600;color:var(--ink)}
     <button role="tab" data-t="sellados" aria-selected="false">Sellados</button>
    </div>
    <label class="search">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Busca una carta, expansión o producto" aria-label="Buscar">
    </label>
   </div>
@@ -183,9 +439,10 @@ footer a{text-decoration:none;font-weight:600;color:var(--ink)}
    <select id="fCat" aria-label="Condición o tipo"></select>
    <label class="chk"><input type="checkbox" id="fDisp">Solo disponibles</label>
    <select id="fOrd" aria-label="Ordenar">
-    <option value="dest">Destacados primero</option><option value="pa">Menor precio</option>
+    <option value="dest">Destacados primero</option><option value="nuevo">Más nuevos</option><option value="pa">Menor precio</option>
     <option value="pd">Mayor precio</option><option value="az">Nombre A–Z</option>
    </select>
+   <button class="clear" id="clear" hidden>Limpiar filtros</button>
   </div>
  </div>
 </div>
@@ -195,15 +452,28 @@ footer a{text-decoration:none;font-weight:600;color:var(--ink)}
  <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </main>
 
+<section class="visit" id="visita">
+ <div class="wrap">
+  <img src="logo.png" alt="Logo I² San Felipe">
+  <div>
+   <h2>Visítanos en San Felipe</h2>
+   <p class="addr"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="addr">Toro Mazote 1201 D, San Felipe, Chile</span></p>
+   <p class="sub">Escríbenos antes para confirmar stock y coordinar tu visita o retiro.</p>
+   <div class="ship"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><h3>¿Hacen envíos?</h3><p>Sí. Entregamos en <b>Santiago los días martes</b>, y en <b>San Felipe</b> tenemos más disponibilidad. Escríbenos para coordinar.</p></div></div>
+   <div class="cta"><a class="btn ink" id="maps" href="#" target="_blank" rel="noopener">Cómo llegar</a><a class="btn wa" id="waVisit" href="#" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a></div>
+  </div>
+ </div>
+</section>
+
 <footer>
  <div class="wrap">
-  <div><strong id="fName" style="color:var(--ink)">Ilusiones Industriales</strong><br>Precios en pesos chilenos. Stock sujeto a confirmación por WhatsApp.</div>
-  <div style="display:flex;gap:20px;flex-wrap:wrap"><a id="fIg" href="#" target="_blank" rel="noopener" hidden>Instagram</a><a id="fWa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a></div>
+  <div><strong id="fName">Ilusiones Industriales</strong><span id="fAddr">Toro Mazote 1201 D, San Felipe, Chile</span><br>Precios en pesos chilenos. Stock sujeto a confirmación por WhatsApp.</div>
+  <div class="links"><a class="btn line" id="fIg" href="#" target="_blank" rel="noopener" hidden>Instagram</a><a class="btn wa" id="fWa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a></div>
  </div>
 </footer>
 
-<a class="btn w fab" id="fab" href="#" target="_blank" rel="noopener" hidden aria-label="Escríbenos por WhatsApp">
- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg><span>Escríbenos</span></a>
+<a class="btn wa fab" id="fab" href="#" target="_blank" rel="noopener" hidden aria-label="Escríbenos por WhatsApp">
+ <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg><span>Escríbenos</span></a>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dName">
  <div class="box" id="box"></div>
@@ -221,6 +491,7 @@ const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowe
 const num = s => { const d = String(s ?? "").replace(/[^\d]/g,""); return d ? parseInt(d,10) : 0; };
 const clp = n => "$" + n.toLocaleString("es-CL");
 const yes = s => { const v = norm(s); return v === "si" || v === "s" || v === "yes" || v === "x"; };
+const WA_ICON = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>';
 
 function parseCSV(t){
   const rows=[]; let row=[], f="", q=false;
@@ -236,16 +507,15 @@ function parseCSV(t){
   return rows;
 }
 // Lee las columnas por nombre: se pueden agregar columnas nuevas sin romper nada
-const KEYS = {visible:"visible",destacado:"destacado",nombre:"nombre",expansion:"expansion",numero:"numero",rareza:"rareza",
-  idioma:"idioma",condicion:"condicion",precio:"precio",stock:"stock",foto:"foto",descripcion:"descripcion",tipo:"tipo"};
+const KEYS = ["visible","destacado","nombre","expansion","numero","rareza","idioma","condicion","precio","stock","foto","descripcion","tipo","ingreso"];
 function toItems(rows, kind){
   if (!rows.length) return [];
   const head = rows[0].map(h => norm(h).replace(/\(.*?\)/g,"").trim());
-  const idx = {}; for (const k in KEYS) idx[k] = head.findIndex(h => h.startsWith(KEYS[k]));
+  const idx = {}; for (const k of KEYS) idx[k] = head.findIndex(h => h.startsWith(k));
   const g = (r,k) => idx[k] >= 0 ? (r[idx[k]] ?? "").trim() : "";
   return rows.slice(1).map((r,i) => ({
     id: kind + "-" + i, kind, nombre:g(r,"nombre"), expansion:g(r,"expansion"), numero:g(r,"numero"), rareza:g(r,"rareza"),
-    idioma:g(r,"idioma"), condicion:g(r,"condicion"), tipo:g(r,"tipo"), descripcion:g(r,"descripcion"),
+    idioma:g(r,"idioma"), condicion:g(r,"condicion"), tipo:g(r,"tipo"), descripcion:g(r,"descripcion"), ingreso:g(r,"ingreso"), orden:i,
     foto:img(g(r,"foto")), precio:num(g(r,"precio")), stock:num(g(r,"stock")),
     visible: g(r,"visible") === "" ? true : yes(g(r,"visible")), destacado: yes(g(r,"destacado"))
   })).filter(p => p.nombre && p.visible);
@@ -265,55 +535,63 @@ function toConfig(rows){
     else if (k.startsWith("instagram")) c.ig = v.replace(/^@/,"").replace(/.*instagram\.com\//,"").replace(/\/.*$/,"");
     else if (k.startsWith("frase")) c.frase = v;
     else if (k.startsWith("avisar")) c.umbral = num(v);
+    else if (k.startsWith("direccion") && v) c.dir = v;
   }
   return c;
 }
 
+const DIR = "Toro Mazote 1201 D, San Felipe, Chile 2170000";
 let ALL = [], CFG = {umbral:2}, tab = "todo";
 const short = s => (String(s).match(/\(([^)]+)\)/) || [,s])[1];
 const status = p => p.stock <= 0 ? "out" : p.stock <= (CFG.umbral || 0) ? "low" : "ok";
 const label = {out:"Agotado", low:"Últimas unidades", ok:"Disponible"};
+const metaOf = p => p.kind === "singles" ? [p.expansion, p.numero].filter(Boolean).join(" · ") : [p.tipo, p.expansion].filter(Boolean).join(" · ");
 const waLink = txt => CFG.wa ? "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(txt) : "#";
 function waMsg(p){
-  const det = [p.kind === "singles" ? [p.expansion, p.numero].filter(Boolean).join(" · ") : [p.tipo, p.expansion].filter(Boolean).join(" · "),
-               [p.idioma, p.condicion].filter(Boolean).join(" · ")].filter(Boolean);
-  const head = status(p) === "out" ? "¡Hola! Vi en la web este producto agotado y quería saber si les llegará más:" : "¡Hola! Me interesa este producto de la web:";
-  return head + "\n\n• " + p.nombre + (det.length ? "\n• " + det.join("\n• ") : "") + "\n• Precio: " + clp(p.precio) + (status(p) === "out" ? "" : "\n\n¿Está disponible?");
+  const det = [metaOf(p), [p.idioma, p.condicion].filter(Boolean).join(" · ")].filter(Boolean);
+  const out = status(p) === "out";
+  return (out ? "¡Hola! Vi en la web este producto agotado y quería saber si les llegará más:" : "¡Hola! Me interesa este producto de la web:") +
+    "\n\n• " + p.nombre + (det.length ? "\n• " + det.join("\n• ") : "") + "\n• Precio: " + clp(p.precio) + (out ? "" : "\n\n¿Está disponible?");
 }
 function picHTML(p){
-  const ph = '<div class="ph"><div><b>' + esc(p.nombre) + '</b><small>' + esc(p.kind === "singles" ? (p.expansion || "Single") : (p.tipo || "Sellado")) + '</small></div></div>';
-  return p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" loading="lazy" data-ph="1">' + '<template>' + ph + '</template>' : ph;
+  const ph = '<div class="ph"><div><b>' + esc(p.nombre) + '</b><small>' + esc(p.kind === "singles" ? "Foto próximamente" : (p.tipo || "Sellado")) + '</small></div></div>';
+  return p.foto ? '<img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" loading="lazy" data-ph="1"><template>' + ph + '</template>' : ph;
+}
+function badges(p){
+  const s = status(p);
+  const b = (s !== "ok" ? '<span class="badge b-' + s + '">' + label[s] + '</span>' : "") + (p.destacado && s !== "out" ? '<span class="badge b-feat">Destacado</span>' : "");
+  return b ? '<div class="badges">' + b + '</div>' : "";
 }
 function cardHTML(p){
-  const s = status(p);
-  const meta = p.kind === "singles" ? [p.expansion, p.numero].filter(Boolean).join(" · ") : [p.tipo, p.expansion].filter(Boolean).join(" · ");
-  const chips = [p.idioma, p.kind === "singles" ? short(p.condicion) : ""].filter(Boolean).map(c => '<span class="chip">' + esc(c) + '</span>').join("");
-  return '<button class="card' + (s === "out" ? " out" : "") + '" data-id="' + esc(p.id) + '"><div class="pic">' + picHTML(p) +
-    ((s !== "ok" || p.destacado) ? '<div class="badges">' + (s !== "ok" ? '<span class="badge b-' + s + '">' + label[s] + '</span>' : "") + (p.destacado ? '<span class="badge b-feat">Destacado</span>' : "") + '</div>' : "") +
-    '</div><div class="info"><h3>' + esc(p.nombre) + '</h3>' + (meta ? '<div class="meta">' + esc(meta) + '</div>' : "") +
-    (chips ? '<div class="chips">' + chips + '</div>' : "") + '<div class="price">' + clp(p.precio) + '</div></div></button>';
+  const s = status(p), meta = metaOf(p);
+  const chips = [p.idioma ? p.idioma.slice(0,3).toUpperCase() : "", p.kind === "singles" ? short(p.condicion) : ""].filter(Boolean).map(c => '<span class="chip">' + esc(c) + '</span>').join("");
+  return '<button class="card' + (s === "out" ? " out" : "") + '" data-id="' + esc(p.id) + '"><div class="pic' + (p.kind === "singles" ? " holo" : "") + '">' + picHTML(p) + badges(p) +
+    '</div><div class="info">' + (meta ? '<div class="meta">' + esc(meta) + '</div>' : "") + '<h3>' + esc(p.nombre) + '</h3>' +
+    '<div class="foot"><span class="price">' + clp(p.precio) + '</span><span class="chips">' + chips + '</span></div></div></button>';
 }
 function fill(sel, label, vals, keep){
   const opts = [...new Set(vals.filter(Boolean))].sort((a,b) => a.localeCompare(b,"es"));
   sel.innerHTML = '<option value="">' + label + '</option>' + opts.map(v => '<option>' + esc(v) + '</option>').join("");
-  sel.value = opts.includes(keep) ? keep : ""; sel.hidden = !opts.length;
+  sel.value = opts.includes(keep) ? keep : ""; sel.hidden = opts.length < 2 && !sel.value;
 }
 function setFilters(){
   const pool = ALL.filter(p => tab === "todo" || p.kind === tab);
-  fill($("#fExp"), "Todas las expansiones", pool.map(p => p.expansion), $("#fExp").value);
-  fill($("#fIdi"), "Todos los idiomas", pool.map(p => p.idioma), $("#fIdi").value);
+  fill($("#fExp"), "Expansión", pool.map(p => p.expansion), $("#fExp").value);
+  fill($("#fIdi"), "Idioma", pool.map(p => p.idioma), $("#fIdi").value);
   const cat = $("#fCat");
-  if (tab === "singles") fill(cat, "Cualquier condición", pool.map(p => p.condicion), cat.value);
-  else if (tab === "sellados") fill(cat, "Todos los tipos", pool.map(p => p.tipo), cat.value);
+  if (tab === "singles") fill(cat, "Condición", pool.map(p => p.condicion), cat.value);
+  else if (tab === "sellados") fill(cat, "Tipo", pool.map(p => p.tipo), cat.value);
   else { cat.innerHTML = ""; cat.value = ""; cat.hidden = true; }
 }
 function render(){
   const q = norm($("#q").value), e = $("#fExp").value, i = $("#fIdi").value, c = $("#fCat").value, d = $("#fDisp").checked, o = $("#fOrd").value;
+  for (const s of ["#fExp","#fIdi","#fCat"]) $(s).classList.toggle("on", !!$(s).value);
+  $("#clear").hidden = !(q || e || i || c || d);
   let list = ALL.filter(p => (tab === "todo" || p.kind === tab) && (!e || p.expansion === e) && (!i || p.idioma === i) &&
     (!c || p.condicion === c || p.tipo === c) && (!d || p.stock > 0) &&
     (!q || norm([p.nombre,p.expansion,p.numero,p.rareza,p.tipo,p.idioma].join(" ")).includes(q)));
   const rank = p => (status(p) === "out" ? 2 : 0) - (p.destacado ? 1 : 0);
-  list.sort(o === "pa" ? (a,b) => a.precio - b.precio : o === "pd" ? (a,b) => b.precio - a.precio :
+  list.sort(o === "nuevo" ? nuevoPrimero : o === "pa" ? (a,b) => a.precio - b.precio : o === "pd" ? (a,b) => b.precio - a.precio :
             o === "az" ? (a,b) => a.nombre.localeCompare(b.nombre,"es") : (a,b) => rank(a) - rank(b));
   $("#count").textContent = list.length + (list.length === 1 ? " producto" : " productos");
   $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
@@ -323,7 +601,7 @@ function setTab(t, scroll){
   tab = ["singles","sellados"].includes(t) ? t : "todo";
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === tab));
   setFilters(); render();
-  if (scroll) $(".bar").scrollIntoView({behavior:"smooth"});
+  if (scroll) $("#catalogo").scrollIntoView({behavior:"smooth"});
 }
 function openItem(id){
   const p = ALL.find(x => x.id === id); if (!p) return;
@@ -331,35 +609,60 @@ function openItem(id){
   const rows = p.kind === "singles"
     ? [["Expansión",p.expansion],["Número",p.numero],["Rareza",p.rareza],["Idioma",p.idioma],["Condición",p.condicion]]
     : [["Tipo",p.tipo],["Expansión",p.expansion],["Idioma",p.idioma]];
-  $("#box").innerHTML = '<button class="x" aria-label="Cerrar">×</button><div class="pic">' + picHTML(p) + '</div><div class="det">' +
-    '<h2 id="dName">' + esc(p.nombre) + '</h2><dl>' + rows.filter(r => r[1]).map(r => '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>').join("") + '</dl>' +
+  $("#box").innerHTML = '<button class="x" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
+    '<div class="pic' + (s === "out" ? " outpic" : "") + '">' + picHTML(p) + badges(p) + '</div><div class="det">' +
+    '<div><div class="meta">' + esc(p.kind === "singles" ? "Single" : "Producto sellado") + '</div><h2 id="dName">' + esc(p.nombre) + '</h2></div>' +
+    '<dl class="spec">' + rows.filter(r => r[1]).map(r => '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>').join("") + '</dl>' +
     (p.descripcion ? '<p class="desc">' + esc(p.descripcion) + '</p>' : "") +
-    '<div><div class="big">' + clp(p.precio) + '</div><div class="stat ' + s + '">' + label[s] + '</div></div>' +
-    '<a class="btn w" target="_blank" rel="noopener" href="' + esc(waLink(waMsg(p))) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg>' +
-    (s === "out" ? "Preguntar si llegará más" : "Consultar por WhatsApp") + '</a>' +
-    '<p class="note">Se abrirá WhatsApp con un mensaje listo sobre este producto.</p></div>';
+    '<div class="buy"><div class="big">' + clp(p.precio) + '</div><span class="stat ' + s + '">' + label[s] + '</span></div>' +
+    '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(waLink(waMsg(p))) + '">' + WA_ICON + (s === "out" ? "Preguntar si llegará más" : "Consultar por WhatsApp") + '</a>' +
+    '<p class="note">Se abre WhatsApp con un mensaje listo sobre este producto.</p></div>';
+  if (s === "out") { const im = $("#box .pic img"); if (im) im.style.filter = "grayscale(1)"; }
   $("#sheet").classList.add("on"); document.body.style.overflow = "hidden"; $(".x").focus();
 }
 function closeItem(){ $("#sheet").classList.remove("on"); document.body.style.overflow = ""; }
+const nuevoPrimero = (a,b) => (b.ingreso || "").localeCompare(a.ingreso || "") || b.orden - a.orden;
+function nuevos(){
+  const lista = ALL.filter(p => p.stock > 0 && p.ingreso).sort(nuevoPrimero).slice(0, 10);
+  $("#nuevos").hidden = !lista.length;
+  $("#strip").innerHTML = lista.map(cardHTML).join("");
+}
 function hero(){
   const feat = ALL.filter(p => p.destacado && p.stock > 0);
-  const pick = (feat.length ? feat : ALL.filter(p => p.stock > 0)).slice(0,3);
-  $("#fan").innerHTML = pick.map(p => '<button class="pc" data-id="' + esc(p.id) + '" aria-label="' + esc(p.nombre) + '"><div class="pic" style="height:100%">' + picHTML(p) + '</div></button>').join("") +
-    (pick.length ? '<span class="fan-tag">' + (feat.length ? "Destacados de la semana" : "Recién llegados") + '</span>' : "");
+  const pick = (feat.length ? feat : ALL.filter(p => p.stock > 0)).slice(0, 3);
+  $("#feat").innerHTML = pick.map(p => '<button class="fc" data-id="' + esc(p.id) + '"><div class="ph-wrap">' + picHTML(p) + '</div>' +
+    '<div class="cap"><b>' + esc(p.nombre) + '</b><span>' + clp(p.precio) + '</span></div></button>').join("");
+  const nS = ALL.filter(p => p.kind === "singles").length, nL = ALL.filter(p => p.kind === "sellados").length, disp = ALL.filter(p => p.stock > 0).length;
+  $("#facts").innerHTML = '<span><b>' + nS + '</b> singles</span><span><b>' + nL + '</b> sellados</span><span><b>' + disp + '</b> disponibles hoy</span>';
+  document.querySelectorAll('.tabs button').forEach(b => { const n = b.dataset.t === "todo" ? ALL.length : b.dataset.t === "singles" ? nS : nL; b.innerHTML = b.textContent.replace(/\d+$/,"").trim() + '<small>' + n + '</small>'; });
 }
 function applyConfig(){
   if (CFG.nombre){ $("#name").textContent = CFG.nombre; $("#fName").textContent = CFG.nombre; document.title = CFG.nombre + " · TCG"; }
   if (CFG.frase) $("#tag").textContent = CFG.frase;
-  if (CFG.ig){ const u = "https://instagram.com/" + CFG.ig; for (const a of [$("#ig"), $("#fIg")]){ a.href = u; a.hidden = false; } $("#igName").textContent = "@" + CFG.ig; $("#fIg").textContent = "Instagram @" + CFG.ig; }
-  if (CFG.wa){ const u = waLink("¡Hola! Vengo de la web de " + (CFG.nombre || "la tienda") + " y quería hacer una consulta."); for (const a of [$("#fab"), $("#fWa")]){ a.href = u; a.hidden = false; } }
+  const dir = CFG.dir || DIR;
+  $("#addr").textContent = dir.replace(/\s*\d{7}\s*$/,""); $("#fAddr").textContent = $("#addr").textContent;
+  $("#maps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dir);
+  if (CFG.ig){ const u = "https://instagram.com/" + CFG.ig; for (const a of [$("#ig"), $("#fIg")]){ a.href = u; a.hidden = false; } $("#fIg").textContent = "@" + CFG.ig; }
+  if (CFG.wa){ const u = waLink("¡Hola! Vengo de la web de " + (CFG.nombre || "la tienda") + " y quería hacer una consulta."); for (const a of [$("#fab"), $("#fWa"), $("#waTop"), $("#waVisit")]){ a.href = u; a.hidden = false; } }
 }
 
 document.addEventListener("click", ev => {
-  const t = ev.target.closest(".card,.pc"); if (t) { openItem(t.dataset.id); return; }
+  const t = ev.target.closest(".card,.fc"); if (t) { openItem(t.dataset.id); return; }
   if (ev.target.closest(".x") || ev.target === $("#sheet")) closeItem();
   const b = ev.target.closest(".tabs button"); if (b) setTab(b.dataset.t, false);
   const go = ev.target.closest(".cta a[href^='#s']"); if (go) { ev.preventDefault(); setTab(go.getAttribute("href").slice(1), true); }
+  if (ev.target.closest("#verNuevos")) { ev.preventDefault(); $("#fOrd").value = "nuevo"; setTab("todo", true); }
+  if (ev.target.closest("#clear")) { $("#q").value = ""; for (const s of ["#fExp","#fIdi","#fCat"]) $(s).value = ""; $("#fDisp").checked = false; render(); }
 });
+function setTema(t){
+  $("#tema-claro").media = t === "oscuro" ? "not all" : "all";
+  $("#tema-oscuro").media = t === "oscuro" ? "all" : "not all";
+  document.documentElement.dataset.tema = t;
+  document.querySelector('meta[name="theme-color"]').content = t === "oscuro" ? "#0a0b0f" : "#ffffff";
+  document.querySelectorAll(".theme button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tema === t));
+}
+setTema(document.documentElement.dataset.tema || "claro");
+document.querySelectorAll(".theme button").forEach(b => b.addEventListener("click", () => { setTema(b.dataset.tema); try { localStorage.setItem("tema", b.dataset.tema); } catch (e) {} }));
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeItem(); });
 document.addEventListener("error", ev => { const im = ev.target; if (im.tagName === "IMG" && im.dataset.ph) { const tp = im.nextElementSibling; if (tp && tp.tagName === "TEMPLATE") im.replaceWith(tp.content.cloneNode(true)); } }, true);
 for (const id of ["#q","#fExp","#fIdi","#fCat","#fDisp","#fOrd"]) $(id).addEventListener("input", render);
@@ -373,7 +676,7 @@ async function load(){
     if (window.__DEMO__) $("#demo").hidden = false;
     CFG = Object.assign({umbral:2}, toConfig(parseCSV(c)));
     ALL = [...toItems(parseCSV(s), "singles"), ...toItems(parseCSV(l), "sellados")];
-    applyConfig(); hero(); setTab(location.hash.slice(1), false);
+    applyConfig(); hero(); nuevos(); setTab(location.hash.slice(1), false);
   } catch (err) {
     $("#count").textContent = "";
     $("#grid").innerHTML = '<div class="empty"><b>No pudimos cargar el catálogo</b>Revisa tu conexión y recarga la página. Si sigue fallando, escríbenos por Instagram.</div>';
