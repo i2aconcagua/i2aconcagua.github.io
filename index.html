@@ -15,6 +15,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style id="tema-base">
+/* Sobre nosotros (vale para los dos temas) */
+.about{padding-block:clamp(36px,6vw,72px);border-top:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.about figure{margin:0}
+.about img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.about figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+.about h2{font-size:clamp(28px,4vw,40px);margin:0 0 14px}
+.about p{font-size:18px;color:var(--mute);margin:0 0 12px;max-width:52ch}
+.about p b{color:var(--ink)}
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.pill{padding:14px 16px;border-radius:14px;background:var(--soft);font-size:14px;color:var(--mute)}
+.pill b{display:block;font-size:22px;line-height:1.15;color:var(--ink);margin-bottom:2px}
+@media(max-width:760px){.about .wrap{grid-template-columns:1fr}.about img{aspect-ratio:4/3}.pills{grid-template-columns:1fr 1fr}.pill:last-child{grid-column:1/-1}}
 /* Horario (vale para los dos temas) */
 .hours{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17px;font-weight:600;margin:0 0 6px}
 .hours svg{opacity:.7}
@@ -456,6 +469,22 @@ document.documentElement.dataset.tema=t;})();
  <p class="count" id="count">Cargando catálogo…</p>
  <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </main>
+
+<section class="about" id="nosotros">
+ <div class="wrap">
+  <figure><img src="local.jpg" alt="Interior de la tienda Ilusiones Industriales en San Felipe, con cartas, cajas y juegos en exhibición" loading="lazy"><figcaption>Nuestro local en San Felipe</figcaption></figure>
+  <div>
+   <h2>Sobre nosotros</h2>
+   <p>Llevamos <b>más de 10 años</b> vendiendo cartas de distintos TCG, como <b>Magic, Pokémon y Mitos y Leyendas</b>.</p>
+   <p>Somos una tienda con amplias referencias en la zona de San Felipe. Ven a conocernos o escríbenos: te ayudamos a encontrar lo que buscas.</p>
+   <div class="pills">
+    <div class="pill"><b>+10 años</b>vendiendo TCG</div>
+    <div class="pill"><b>3 juegos</b>Magic, Pokémon y Mitos y Leyendas</div>
+    <div class="pill"><b>Tienda física</b>en San Felipe</div>
+   </div>
+  </div>
+ </div>
+</section>
 
 <section class="visit" id="visita">
  <div class="wrap">
