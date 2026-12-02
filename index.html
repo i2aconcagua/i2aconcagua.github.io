@@ -15,6 +15,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style id="tema-base">
+/* Horario (vale para los dos temas) */
+.hours{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:17px;font-weight:600;margin:0 0 6px}
+.hours svg{opacity:.7}
+.estado{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.estado.si{background:rgba(28,156,82,.15);color:#1c9c52}.estado.no{background:rgba(128,128,128,.18);opacity:.85}
 /* Switch de apariencia (sol = claro, luna = oscuro); vale para los dos temas */
 .theme{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.12)}
 .theme button{width:38px;height:38px;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;opacity:.55;transition:background .25s,opacity .25s,transform .25s}
@@ -458,6 +463,7 @@ document.documentElement.dataset.tema=t;})();
   <div>
    <h2>Visítanos en San Felipe</h2>
    <p class="addr"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="addr">Toro Mazote 1201 D, San Felipe, Chile</span></p>
+   <p class="hours"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="horario">Todos los días, 11:00 a 20:00</span><span class="estado" id="estado" hidden></span></p>
    <p class="sub">Escríbenos antes para confirmar stock y coordinar tu visita o retiro.</p>
    <div class="ship"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><h3>¿Hacen envíos?</h3><p>Sí. Entregamos en <b>Santiago los días martes</b>, y en <b>San Felipe</b> tenemos más disponibilidad. Escríbenos para coordinar.</p></div></div>
    <div class="cta"><a class="btn ink" id="maps" href="#" target="_blank" rel="noopener">Cómo llegar</a><a class="btn wa" id="waVisit" href="#" target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a></div>
@@ -536,6 +542,7 @@ function toConfig(rows){
     else if (k.startsWith("frase")) c.frase = v;
     else if (k.startsWith("avisar")) c.umbral = num(v);
     else if (k.startsWith("direccion") && v) c.dir = v;
+    else if (k.startsWith("horario") && v) c.horario = v;
   }
   return c;
 }
@@ -641,6 +648,16 @@ function applyConfig(){
   if (CFG.frase) $("#tag").textContent = CFG.frase;
   const dir = CFG.dir || DIR;
   $("#addr").textContent = dir.replace(/\s*\d{7}\s*$/,""); $("#fAddr").textContent = $("#addr").textContent;
+  // Horario: por defecto todos los días 11:00 a 20:00; se puede cambiar con una fila "Horario" en Configuración (ej: "Todos los días, 11:00 a 20:00")
+  const hor = CFG.horario || "Todos los días, 11:00 a 20:00";
+  $("#horario").textContent = hor;
+  const m = hor.match(/(\d{1,2})[:.](\d{2})\D+(\d{1,2})[:.](\d{2})/);
+  if (m) {
+    const ahora = new Intl.DateTimeFormat("es-CL", {timeZone:"America/Santiago", hour:"2-digit", minute:"2-digit", hour12:false}).format(new Date()).split(":").map(Number);
+    const min = ahora[0] * 60 + ahora[1], abre = +m[1] * 60 + +m[2], cierra = +m[3] * 60 + +m[4];
+    const abierto = min >= abre && min < cierra;
+    const e = $("#estado"); e.hidden = false; e.className = "estado " + (abierto ? "si" : "no"); e.textContent = abierto ? "Abierto ahora" : "Cerrado ahora";
+  }
   $("#maps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dir);
   if (CFG.ig){ const u = "https://instagram.com/" + CFG.ig; for (const a of [$("#ig"), $("#fIg")]){ a.href = u; a.hidden = false; } $("#fIg").textContent = "@" + CFG.ig; }
   if (CFG.wa){ const u = waLink("¡Hola! Vengo de la web de " + (CFG.nombre || "la tienda") + " y quería hacer una consulta."); for (const a of [$("#fab"), $("#fWa"), $("#waTop"), $("#waVisit")]){ a.href = u; a.hidden = false; } }
