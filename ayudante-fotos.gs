@@ -445,6 +445,37 @@ function appActualizar(hoja, fila, nombre, cambios) {
   }
 }
 
+// Elimina para siempre uno o varios productos (las filas de la planilla). items: [{hoja, fila, nombre}]
+function appEliminar(items) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const ss = SpreadsheetApp.getActive();
+    const porHoja = {};
+    (items || []).forEach(it => { (porHoja[it.hoja] = porHoja[it.hoja] || []).push(it); });
+    let n = 0;
+    Object.keys(porHoja).forEach(h => {
+      if (HOJAS.indexOf(h) < 0) return;
+      const sh = ss.getSheetByName(h);
+      if (!sh) return;
+      const d = sh.getDataRange().getValues();
+      const c = colsTodas_(d[0]);
+      const filas = [];
+      porHoja[h].forEach(it => {
+        let r = it.fila - 1;
+        if (!d[r] || String(d[r][c.nombre]).trim() !== it.nombre || filas.indexOf(r + 1) >= 0) {
+          r = d.findIndex((f, i) => i > 0 && String(f[c.nombre]).trim() === it.nombre && filas.indexOf(i + 1) < 0);
+        }
+        if (r >= 1) filas.push(r + 1);
+      });
+      filas.sort((a, b) => b - a).forEach(f => { sh.deleteRow(f); n++; });
+    });
+    return { eliminados: n };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function colsTodas_(cabecera) {
   const h = cabecera.map(x => norm_(String(x).replace(/\(.*?\)/g, '')));
   const out = {};

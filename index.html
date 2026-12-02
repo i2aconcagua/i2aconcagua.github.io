@@ -666,7 +666,7 @@ function nuevos(){
   $("#strip").innerHTML = lista.map(cardHTML).join("");
 }
 function hero(){
-  const feat = ALL.filter(p => p.destacado && p.stock > 0);
+  const feat = ALL.filter(p => p.destacado && p.stock > 0).sort(nuevoPrimero); // los 3 destacados más nuevos
   const pick = (feat.length ? feat : ALL.filter(p => p.stock > 0)).slice(0, 3);
   $("#feat").innerHTML = pick.map(p => '<button class="fc" data-id="' + esc(p.id) + '"><div class="ph-wrap">' + picHTML(p) + '</div>' +
     '<div class="cap"><b>' + esc(p.nombre) + '</b><span>' + clp(p.precio) + '</span></div></button>').join("");

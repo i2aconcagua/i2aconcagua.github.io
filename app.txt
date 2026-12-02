@@ -69,11 +69,28 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink)}
 .out{color:var(--red)!important;font-weight:600}
 .edit{grid-column:1/-1;display:flex;gap:8px}
 .edit input{min-height:42px}
+.itools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--mute)}
+.itools .link{padding:8px 0;font-size:14px}
+.star{border:0;background:none;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;padding:4px 0;white-space:nowrap}
+.star.on{color:#c98a00}
+.selmode{padding-bottom:72px}.selmode .it{cursor:pointer}.selmode .it .ctl{display:none}
+.it.pick{outline:3px solid var(--red);outline-offset:-3px}
+.it .ck{display:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);place-items:center;font-size:15px;color:#fff}
+.selmode .it .ck{display:grid;grid-column:3;grid-row:1}.it.pick .ck{background:var(--red);border-color:var(--red)}
+.delbar{position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);display:flex;gap:10px;padding:10px 16px;z-index:15}
+.delbar[hidden]{display:none}.delbar .btn{margin:0;flex:1}
+.btn.danger{background:var(--red);color:#fff}
+.modal{position:fixed;inset:0;background:rgba(18,19,23,.5);display:flex;align-items:flex-end;justify-content:center;z-index:40;padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:20px;padding:22px;width:min(520px,100%)}
+.mbox h3{margin:0 0 8px;font-size:20px}.mbox p{margin:0;color:var(--mute);font-size:15px}
+.mbox ul{margin:10px 0;padding-left:20px;font-size:15px}
+.mbox .row .btn{margin-top:14px}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 nav button{flex:1;border:0;background:none;min-height:56px;border-radius:12px;font-size:13px;font-weight:600;color:var(--mute);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button svg{width:22px;height:22px}
 nav button.on{color:var(--ink);background:var(--bg)}
-.toast{position:fixed;left:50%;bottom:96px;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:150px;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30;max-width:90vw;text-align:center}
 .toast.on{opacity:1}.toast.err{background:var(--red)}
 .load{color:var(--mute);text-align:center;padding:24px 0}
 </style>
@@ -147,6 +164,7 @@ nav button.on{color:var(--ink);background:var(--bg)}
   <h2>Inventario</h2>
   <input id="iq" placeholder="Buscar producto" autocomplete="off">
   <div class="chips" id="iFil" style="margin-top:10px"></div>
+  <div class="itools"><span id="iExh"></span><button class="link" id="iSel">Seleccionar para eliminar</button></div>
   <div class="list" id="iList"><div class="load">Cargando…</div></div>
  </section>
 </main>
@@ -156,6 +174,8 @@ nav button.on{color:var(--ink);background:var(--bg)}
  <button data-v="sellado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg>Sellado</button>
  <button data-v="inv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Inventario</button>
 </nav>
+<div class="delbar" id="delbar" hidden><button class="btn sec small" id="dCancel">Cancelar</button><button class="btn danger small" id="dGo" disabled>Eliminar (0)</button></div>
+<div class="modal" id="modal" hidden><div class="mbox"><h3 id="mT"></h3><p id="mP"></p><ul id="mL"></ul><p>Se borran de la planilla y de la página. Si te equivocas, la tienda tiene el respaldo semanal en Drive.</p><div class="row"><button class="btn sec" id="mNo">Cancelar</button><button class="btn danger" id="mSi">Sí, eliminar</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -183,7 +203,7 @@ function img(u){
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + b.dataset.v));
-  if (b.dataset.v === "inv") cargar();
+  if (b.dataset.v === "inv") cargar(); else if (SEL) modoSel(false);
   scrollTo(0, 0);
 });
 // Steppers
@@ -313,7 +333,10 @@ async function guardar(btn, d, despues){
 }
 
 // ---------- INVENTARIO ----------
-const FIL = [["todo","Todo"],["Singles","Singles"],["Sellados","Sellados"],["agotados","Agotados"],["ocultos","Ocultos"]];
+const FIL = [["todo","Todo"],["Singles","Singles"],["Sellados","Sellados"],["dest","En exhibición"],["agotados","Agotados"],["ocultos","Ocultos"]];
+let SEL = null; // null = modo normal; Set de claves = modo seleccionar
+const clave = p => p.hoja + "|" + p.fila + "|" + p.nombre;
+const enExhibicion = () => P.filter(p => p.destacado && p.visible && p.stock > 0).length;
 function pintarFiltros(){ $("#iFil").innerHTML = FIL.map(([k, t]) => '<button class="chip' + (k === filtro ? " on" : "") + '" data-f="' + k + '">' + t + '</button>').join(""); }
 $("#iFil").onclick = e => { const b = e.target.closest("[data-f]"); if (b) { filtro = b.dataset.f; pintarFiltros(); lista(); } };
 $("#iq").oninput = () => lista();
@@ -325,17 +348,25 @@ async function cargar(force){
 }
 function lista(){
   const q = $("#iq").value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const r = P.map((p, i) => [p, i]).filter(([p]) => (filtro === "todo" || p.hoja === filtro || (filtro === "agotados" && p.stock <= 0) || (filtro === "ocultos" && !p.visible)) &&
+  const r = P.map((p, i) => [p, i]).filter(([p]) => (filtro === "todo" || p.hoja === filtro || (filtro === "agotados" && p.stock <= 0) || (filtro === "ocultos" && !p.visible) || (filtro === "dest" && p.destacado)) &&
     (!q || [p.nombre, p.expansion, p.numero, p.tipo].join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q)));
-  $("#iList").innerHTML = r.length ? r.map(([p, i]) => '<div class="it' + (p.visible ? "" : " off") + '" data-i="' + i + '">' +
+  const ex = enExhibicion(); $("#iExh").textContent = "En exhibición: " + ex + " de 3";
+  $("#iList").classList.toggle("selmode", !!SEL);
+  $("#iList").innerHTML = r.length ? r.map(([p, i]) => '<div class="it' + (p.visible ? "" : " off") + (SEL && SEL.has(clave(p)) ? " pick" : "") + '" data-i="' + i + '">' +
     (p.foto ? '<img loading="lazy" src="' + esc(img(p.foto)) + '" alt="">' : '<div class="noimg"></div>') +
     '<div><b>' + esc(p.nombre) + '</b><span>' + esc([p.hoja === "Singles" ? p.numero : p.tipo, p.expansion, p.idioma].filter(Boolean).join(" · ")) + '</span>' +
     '<button class="pr" data-a="precio">' + clp(p.precio) + '</button></div>' +
     '<div class="ctl"><div class="mini"><button data-a="menos">−</button><em class="' + (p.stock <= 0 ? "out" : "") + '">' + p.stock + '</em><button data-a="mas">+</button></div>' +
-    '<button class="eye" data-a="vis">' + (p.visible ? "Ocultar" : "Mostrar") + '</button></div></div>').join("")
+    '<button class="star' + (p.destacado ? " on" : "") + '" data-a="dest">' + (p.destacado ? "★ En exhibición" : "☆ Exhibir") + '</button>' +
+    '<button class="eye" data-a="vis">' + (p.visible ? "Ocultar" : "Mostrar") + '</button></div><span class="ck">✓</span></div>').join("")
     : '<div class="load">No hay productos con ese filtro.</div>';
 }
 $("#iList").onclick = async e => {
+  if (SEL) {
+    const row = e.target.closest("[data-i]"); if (!row) return;
+    const k = clave(P[row.dataset.i]); SEL.has(k) ? SEL.delete(k) : SEL.add(k);
+    row.classList.toggle("pick", SEL.has(k)); contarSel(); return;
+  }
   const b = e.target.closest("[data-a]"); if (!b) return;
   const row = b.closest("[data-i]"), p = P[row.dataset.i], a = b.dataset.a;
   if (a === "precio") {
@@ -347,12 +378,35 @@ $("#iList").onclick = async e => {
   if (a === "menos") cambios.stock = Math.max(0, p.stock - 1);
   if (a === "mas") cambios.stock = p.stock + 1;
   if (a === "vis") cambios.visible = !p.visible;
+  if (a === "dest") { cambios.destacado = !p.destacado; if (cambios.destacado && enExhibicion() >= 3) toast("Ya hay 3 en exhibición: la portada muestra los 3 más nuevos. Quita uno para elegir exacto."); }
   if (a === "okp") { const v = digits(row.querySelector(".edit input").value); if (!v) return toast("Escribe un precio", true); cambios.precio = v; }
   const antes = Object.assign({}, p);
   Object.assign(p, cambios); lista();
   try { const r = await run("appActualizar", p.hoja, p.fila, p.nombre, cambios); p.fila = r.fila;
-    toast(a === "vis" ? (p.visible ? "Visible en la página" : "Oculto de la página") : a === "okp" ? "Precio actualizado" : "Stock: " + p.stock); }
+    if (a === "dest") { if (!(cambios.destacado && enExhibicion() > 3)) toast(p.destacado ? "★ En exhibición en la portada" : "Quitado de la exhibición"); }
+    else toast(a === "vis" ? (p.visible ? "Visible en la página" : "Oculto de la página") : a === "okp" ? "Precio actualizado" : "Stock: " + p.stock); }
   catch (err) { Object.assign(p, antes); lista(); toast(err.message, true); }
+};
+
+// Eliminar: modo seleccionar + confirmación
+function contarSel(){ const n = SEL ? SEL.size : 0; $("#dGo").textContent = "Eliminar (" + n + ")"; $("#dGo").disabled = !n; }
+function modoSel(on){ SEL = on ? new Set() : null; $("#delbar").hidden = !on; $("#iSel").textContent = on ? "Toca los productos a eliminar" : "Seleccionar para eliminar"; contarSel(); lista(); }
+$("#iSel").onclick = () => modoSel(!SEL);
+$("#dCancel").onclick = () => modoSel(false);
+$("#dGo").onclick = () => {
+  const els = P.filter(p => SEL.has(clave(p)));
+  $("#mT").textContent = els.length === 1 ? "¿Eliminar este producto para siempre?" : "¿Eliminar " + els.length + " productos para siempre?";
+  $("#mP").textContent = "Esta acción no se puede deshacer desde la app.";
+  $("#mL").innerHTML = els.slice(0, 6).map(p => "<li>" + esc(p.nombre) + "</li>").join("") + (els.length > 6 ? "<li>y " + (els.length - 6) + " más…</li>" : "");
+  $("#modal").hidden = false;
+};
+$("#mNo").onclick = () => { $("#modal").hidden = true; };
+$("#mSi").onclick = async () => {
+  const items = P.filter(p => SEL.has(clave(p))).map(p => ({hoja: p.hoja, fila: p.fila, nombre: p.nombre}));
+  const b = $("#mSi"); b.disabled = true; b.textContent = "Eliminando…";
+  try { const r = await run("appEliminar", items); $("#modal").hidden = true; modoSel(false); P = []; await cargar(true); toast("Eliminados: " + r.eliminados); }
+  catch (e) { toast("No se pudo eliminar: " + e.message, true); }
+  finally { b.disabled = false; b.textContent = "Sí, eliminar"; }
 };
 
 // Inicio
