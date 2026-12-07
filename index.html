@@ -34,6 +34,59 @@
 .hours svg{opacity:.7}
 .estado{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
 .estado.si{background:rgba(28,156,82,.15);color:#1c9c52}.estado.no{background:rgba(128,128,128,.18);opacity:.85}
+/* Mi lista (carrito de consulta), compartir y avisos: valen para los dos temas */
+.acts .ic{position:relative}
+.cnt{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font:700 11px/20px Inter,sans-serif;text-align:center}
+.cnt[hidden]{display:none}
+.pill{position:fixed;left:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.pill[hidden]{display:none}.pill b{font-weight:800}
+.drawer{position:fixed;inset:0;z-index:60;background:rgba(10,11,15,.5);display:none;justify-content:flex-end}
+.drawer.on{display:flex}
+.dpanel{width:min(460px,100%);height:100%;background:var(--panel,var(--bg));color:var(--ink);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.25)}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:22px}
+.dh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center}
+.db{flex:1;overflow:auto;padding:16px 20px}
+.df{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.li .th{width:56px;height:70px;border-radius:8px;background:var(--soft);overflow:hidden;display:grid;place-items:center;font-size:10px;color:var(--mute);text-align:center}
+.li .th img{width:100%;height:100%;object-fit:contain}
+.li b{display:block;font-size:15px;line-height:1.25}
+.li small{display:block;font-size:13px;color:var(--mute)}
+.li .pr{font-weight:700;white-space:nowrap}
+.li .ko{color:var(--red);font-size:13px;font-weight:600}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px}
+.qty button{width:34px;height:34px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--ink)}
+.qty em{font-style:normal;font-weight:700;min-width:20px;text-align:center}
+.rm{border:0;background:none;color:var(--mute);font-size:13px;cursor:pointer;padding:4px 0;text-decoration:underline}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--mute)}
+.tot b{font-size:24px;color:var(--ink)}
+.ent{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.ent label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:15px}
+.ent label small{display:block;color:var(--mute);font-size:13px}
+.ent input{margin-top:3px;accent-color:var(--red);width:18px;height:18px;flex:none}
+.ent label:has(input:checked){border-color:var(--ink)}
+.db h3{font-size:16px;margin:18px 0 0}
+.db .fld{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:transparent;padding:10px 14px;font-size:16px;margin-top:8px;color:var(--ink)}
+.db textarea.fld{min-height:70px;resize:vertical}
+.vacia{text-align:center;padding:40px 10px;color:var(--mute)}
+.vacia b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.legal{font-size:12px;color:var(--mute);margin:0;text-align:center}
+.acc{display:flex;gap:8px;flex-wrap:wrap}.acc .btn{flex:1}
+.toast{position:fixed;left:50%;top:20px;translate:-50% 0;z-index:70;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.upd{white-space:nowrap}
+.acc .btn{flex:1 1 220px}
+.db .fld{font:inherit;font-size:16px}
+@media(max-width:600px){.foot{flex-wrap:wrap;gap:4px}.chips{display:flex!important;justify-content:flex-start}.pill{bottom:16px;max-width:calc(100% - 100px)}.acts #ig{display:none}}
+/* Mapa pixel-art de la cuadra (dibujo original) */
+.visit .mapa{display:block;width:clamp(280px,42vw,480px);text-decoration:none;color:var(--mute);font-size:13px;text-align:center}
+.mapa-px{display:block;width:100%;height:auto;border:3px solid #2b2d33;border-radius:6px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.mapa span{display:block;margin-top:10px}
+.mapa:hover .mapa-px{transform:translateY(-2px)}
+.mapa-px .pin{animation:saltar 1.2s steps(2,jump-none) infinite}
+@keyframes saltar{50%{transform:translateY(-4px)}}
+@media(max-width:860px){.visit .mapa{width:100%;max-width:520px}}
 /* Switch de apariencia (sol = claro, luna = oscuro); vale para los dos temas */
 .theme{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(128,128,128,.35);background:rgba(128,128,128,.12)}
 .theme button{width:38px;height:38px;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center;opacity:.55;transition:background .25s,opacity .25s,transform .25s}
@@ -407,6 +460,7 @@ document.documentElement.dataset.tema=t;})();
  <div class="wrap">
   <a class="brand" href="#"><img class="logo" src="logo.png" alt="Logo I² San Felipe"><span class="bn"><span id="name">Ilusiones Industriales</span><small>San Felipe</small></span></a>
   <div class="acts">
+   <button class="btn line ic" id="listaBtn" aria-label="Mi lista"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cnt" id="listaCnt" hidden>0</span></button>
    <div class="theme" role="group" aria-label="Apariencia de la página"><button type="button" data-tema="claro" aria-label="Modo claro" title="Modo claro"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc93c"/><stop offset="1" stop-color="#f08a24"/></linearGradient></defs><circle cx="12" cy="12" r="4.6" fill="url(#gs)"/><g stroke="#f5a623" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></g></svg></button><button type="button" data-tema="oscuro" aria-label="Modo oscuro" title="Modo oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cc8f2"/><stop offset="1" stop-color="#3f7fd0"/></linearGradient></defs><path d="M20.2 14.6A8.6 8.6 0 0 1 9.4 3.8a8.6 8.6 0 1 0 10.8 10.8Z" fill="url(#gm)"/><circle cx="17.6" cy="5.2" r="1.1" fill="#7cc8f2"/><circle cx="20.4" cy="8.6" r=".7" fill="#7cc8f2"/></svg></button></div>
    <a class="btn line ic" id="ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" hidden>
     <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
@@ -456,6 +510,8 @@ document.documentElement.dataset.tema=t;})();
    <select id="fExp" aria-label="Expansión"></select>
    <select id="fIdi" aria-label="Idioma"></select>
    <select id="fCat" aria-label="Condición o tipo"></select>
+   <select id="fRar" aria-label="Rareza"></select>
+   <select id="fPre" aria-label="Precio"><option value="">Precio</option><option value="0-10000">Hasta $10.000</option><option value="10000-50000">$10.000 a $50.000</option><option value="50000-">Más de $50.000</option></select>
    <label class="chk"><input type="checkbox" id="fDisp">Solo disponibles</label>
    <select id="fOrd" aria-label="Ordenar">
     <option value="dest">Destacados primero</option><option value="nuevo">Más nuevos</option><option value="pa">Menor precio</option>
@@ -490,7 +546,7 @@ document.documentElement.dataset.tema=t;})();
 
 <section class="visit" id="visita">
  <div class="wrap">
-  <img src="logo.png" alt="Logo I² San Felipe">
+  <a class="mapa" id="mapaLink" href="https://www.google.com/maps/search/?api=1&amp;query=Toro%20Mazote%201201%20D%2C%20San%20Felipe%2C%20Chile" target="_blank" rel="noopener" title="Abrir en Google Maps"><svg class="mapa-px" viewBox="0 0 384 240" shape-rendering="crispEdges" role="img" aria-label="Mapa ilustrado: la tienda está en calle Toro Mazote 1201 D, a una cuadra de Avenida Yungay, San Felipe"><rect x="0" y="0" width="384" height="240" fill="#7fb069"/><rect x="2" y="3" width="2" height="2" fill="#6a9c57"/><rect x="2" y="75" width="2" height="2" fill="#6a9c57"/><rect x="2" y="147" width="2" height="2" fill="#6a9c57"/><rect x="26" y="75" width="2" height="2" fill="#6a9c57"/><rect x="26" y="147" width="2" height="2" fill="#6a9c57"/><rect x="26" y="219" width="2" height="2" fill="#6a9c57"/><rect x="50" y="27" width="2" height="2" fill="#6a9c57"/><rect x="50" y="147" width="2" height="2" fill="#6a9c57"/><rect x="50" y="219" width="2" height="2" fill="#6a9c57"/><rect x="74" y="27" width="2" height="2" fill="#6a9c57"/><rect x="74" y="99" width="2" height="2" fill="#6a9c57"/><rect x="74" y="219" width="2" height="2" fill="#6a9c57"/><rect x="98" y="27" width="2" height="2" fill="#6a9c57"/><rect x="98" y="99" width="2" height="2" fill="#6a9c57"/><rect x="98" y="171" width="2" height="2" fill="#6a9c57"/><rect x="122" y="99" width="2" height="2" fill="#6a9c57"/><rect x="122" y="171" width="2" height="2" fill="#6a9c57"/><rect x="146" y="51" width="2" height="2" fill="#6a9c57"/><rect x="146" y="171" width="2" height="2" fill="#6a9c57"/><rect x="170" y="51" width="2" height="2" fill="#6a9c57"/><rect x="170" y="123" width="2" height="2" fill="#6a9c57"/><rect x="194" y="51" width="2" height="2" fill="#6a9c57"/><rect x="194" y="123" width="2" height="2" fill="#6a9c57"/><rect x="194" y="195" width="2" height="2" fill="#6a9c57"/><rect x="218" y="3" width="2" height="2" fill="#6a9c57"/><rect x="218" y="123" width="2" height="2" fill="#6a9c57"/><rect x="218" y="195" width="2" height="2" fill="#6a9c57"/><rect x="242" y="3" width="2" height="2" fill="#6a9c57"/><rect x="242" y="75" width="2" height="2" fill="#6a9c57"/><rect x="242" y="195" width="2" height="2" fill="#6a9c57"/><rect x="266" y="3" width="2" height="2" fill="#6a9c57"/><rect x="266" y="75" width="2" height="2" fill="#6a9c57"/><rect x="266" y="147" width="2" height="2" fill="#6a9c57"/><rect x="290" y="75" width="2" height="2" fill="#6a9c57"/><rect x="290" y="147" width="2" height="2" fill="#6a9c57"/><rect x="290" y="219" width="2" height="2" fill="#6a9c57"/><rect x="314" y="27" width="2" height="2" fill="#6a9c57"/><rect x="314" y="147" width="2" height="2" fill="#6a9c57"/><rect x="314" y="219" width="2" height="2" fill="#6a9c57"/><rect x="338" y="27" width="2" height="2" fill="#6a9c57"/><rect x="338" y="99" width="2" height="2" fill="#6a9c57"/><rect x="338" y="219" width="2" height="2" fill="#6a9c57"/><rect x="362" y="27" width="2" height="2" fill="#6a9c57"/><rect x="362" y="99" width="2" height="2" fill="#6a9c57"/><rect x="362" y="171" width="2" height="2" fill="#6a9c57"/><rect x="0" y="16" width="384" height="48" fill="#d9cfb8"/><rect x="0" y="24" width="384" height="32" fill="#5b5f6b"/><rect x="0" y="176" width="384" height="48" fill="#d9cfb8"/><rect x="0" y="184" width="384" height="32" fill="#5b5f6b"/><rect x="112" y="0" width="48" height="240" fill="#d9cfb8"/><rect x="120" y="0" width="32" height="240" fill="#5b5f6b"/><rect x="256" y="0" width="64" height="240" fill="#d9cfb8"/><rect x="264" y="0" width="48" height="240" fill="#5b5f6b"/><rect x="0" y="24" width="384" height="32" fill="#5b5f6b"/><rect x="0" y="184" width="384" height="32" fill="#5b5f6b"/><rect x="120" y="24" width="32" height="32" fill="#5b5f6b"/><rect x="120" y="184" width="32" height="32" fill="#5b5f6b"/><rect x="264" y="24" width="48" height="32" fill="#5b5f6b"/><rect x="264" y="184" width="48" height="32" fill="#5b5f6b"/><rect x="4" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="28" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="52" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="76" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="100" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="172" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="196" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="220" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="244" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="340" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="364" y="39.0" width="12" height="2" fill="#e8e2cf"/><rect x="4" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="28" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="52" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="76" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="100" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="172" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="196" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="220" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="244" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="340" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="364" y="199.0" width="12" height="2" fill="#e8e2cf"/><rect x="135.0" y="4" width="2" height="12" fill="#e8e2cf"/><rect x="135.0" y="76" width="2" height="12" fill="#e8e2cf"/><rect x="135.0" y="100" width="2" height="12" fill="#e8e2cf"/><rect x="135.0" y="124" width="2" height="12" fill="#e8e2cf"/><rect x="135.0" y="148" width="2" height="12" fill="#e8e2cf"/><rect x="135.0" y="172" width="2" height="12" fill="#e8e2cf"/><rect x="282.0" y="0" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="8" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="64" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="72" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="80" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="88" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="96" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="104" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="112" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="120" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="128" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="136" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="144" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="152" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="160" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="168" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="224" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="232" width="12" height="8" fill="#6a9c57"/><rect x="282.0" y="92" width="12" height="10" fill="#3f7d3a"/><rect x="284.0" y="90" width="8" height="2" fill="#3f7d3a"/><rect x="282.0" y="98" width="12" height="2" fill="#2f5f2c"/><rect x="290.0" y="93" width="3" height="3" fill="#7fb069"/><rect x="287.0" y="102" width="2" height="4" fill="#6b4a2f"/><rect x="282.0" y="116" width="12" height="10" fill="#3f7d3a"/><rect x="284.0" y="114" width="8" height="2" fill="#3f7d3a"/><rect x="282.0" y="122" width="12" height="2" fill="#2f5f2c"/><rect x="290.0" y="117" width="3" height="3" fill="#7fb069"/><rect x="287.0" y="126" width="2" height="4" fill="#6b4a2f"/><rect x="282.0" y="140" width="12" height="10" fill="#3f7d3a"/><rect x="284.0" y="138" width="8" height="2" fill="#3f7d3a"/><rect x="282.0" y="146" width="12" height="2" fill="#2f5f2c"/><rect x="290.0" y="141" width="3" height="3" fill="#7fb069"/><rect x="287.0" y="150" width="2" height="4" fill="#6b4a2f"/><rect x="282.0" y="164" width="12" height="10" fill="#3f7d3a"/><rect x="284.0" y="162" width="8" height="2" fill="#3f7d3a"/><rect x="282.0" y="170" width="12" height="2" fill="#2f5f2c"/><rect x="290.0" y="165" width="3" height="3" fill="#7fb069"/><rect x="287.0" y="174" width="2" height="4" fill="#6b4a2f"/><rect x="282.0" y="228" width="12" height="10" fill="#3f7d3a"/><rect x="284.0" y="226" width="8" height="2" fill="#3f7d3a"/><rect x="282.0" y="234" width="12" height="2" fill="#2f5f2c"/><rect x="290.0" y="229" width="3" height="3" fill="#7fb069"/><rect x="287.0" y="238" width="2" height="4" fill="#6b4a2f"/><rect x="16" y="85" width="40" height="27" fill="#f2e8d5"/><rect x="16" y="109" width="40" height="3" fill="#d6c7a8"/><rect x="14" y="72" width="44" height="15" fill="#4f7cac"/><rect x="14" y="85" width="44" height="2" fill="#3c5f86"/><rect x="20" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="20" y="91" width="6" height="1" fill="#2b2d33"/><rect x="30" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="30" y="91" width="6" height="1" fill="#2b2d33"/><rect x="40" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="40" y="91" width="6" height="1" fill="#2b2d33"/><rect x="33" y="101" width="6" height="8" fill="#6b4a2f"/><rect x="16" y="141" width="40" height="27" fill="#f2e8d5"/><rect x="16" y="165" width="40" height="3" fill="#d6c7a8"/><rect x="14" y="128" width="44" height="15" fill="#d99a3d"/><rect x="14" y="141" width="44" height="2" fill="#b07a2c"/><rect x="20" y="147" width="6" height="6" fill="#8fd3e8"/><rect x="20" y="147" width="6" height="1" fill="#2b2d33"/><rect x="30" y="147" width="6" height="6" fill="#8fd3e8"/><rect x="30" y="147" width="6" height="1" fill="#2b2d33"/><rect x="40" y="147" width="6" height="6" fill="#8fd3e8"/><rect x="40" y="147" width="6" height="1" fill="#2b2d33"/><rect x="33" y="157" width="6" height="8" fill="#6b4a2f"/><rect x="160" y="85" width="40" height="27" fill="#f2e8d5"/><rect x="160" y="109" width="40" height="3" fill="#d6c7a8"/><rect x="158" y="72" width="44" height="15" fill="#8a6fb0"/><rect x="158" y="85" width="44" height="2" fill="#6c5590"/><rect x="164" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="164" y="91" width="6" height="1" fill="#2b2d33"/><rect x="174" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="174" y="91" width="6" height="1" fill="#2b2d33"/><rect x="184" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="184" y="91" width="6" height="1" fill="#2b2d33"/><rect x="177" y="101" width="6" height="8" fill="#6b4a2f"/><rect x="208" y="85" width="40" height="27" fill="#f2e8d5"/><rect x="208" y="109" width="40" height="3" fill="#d6c7a8"/><rect x="206" y="72" width="44" height="15" fill="#4f7cac"/><rect x="206" y="85" width="44" height="2" fill="#3c5f86"/><rect x="212" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="212" y="91" width="6" height="1" fill="#2b2d33"/><rect x="222" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="222" y="91" width="6" height="1" fill="#2b2d33"/><rect x="232" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="232" y="91" width="6" height="1" fill="#2b2d33"/><rect x="225" y="101" width="6" height="8" fill="#6b4a2f"/><rect x="160" y="141" width="40" height="27" fill="#f2e8d5"/><rect x="160" y="165" width="40" height="3" fill="#d6c7a8"/><rect x="158" y="128" width="44" height="15" fill="#d99a3d"/><rect x="158" y="141" width="44" height="2" fill="#b07a2c"/><rect x="164" y="147" width="6" height="6" fill="#8fd3e8"/><rect x="164" y="147" width="6" height="1" fill="#2b2d33"/><rect x="174" y="147" width="6" height="6" fill="#8fd3e8"/><rect x="174" y="147" width="6" height="1" fill="#2b2d33"/><rect x="184" y="147" width="6" height="6" fill="#8fd3e8"/><rect x="184" y="147" width="6" height="1" fill="#2b2d33"/><rect x="177" y="157" width="6" height="8" fill="#6b4a2f"/><rect x="328" y="85" width="40" height="27" fill="#f2e8d5"/><rect x="328" y="109" width="40" height="3" fill="#d6c7a8"/><rect x="326" y="72" width="44" height="15" fill="#d99a3d"/><rect x="326" y="85" width="44" height="2" fill="#b07a2c"/><rect x="332" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="332" y="91" width="6" height="1" fill="#2b2d33"/><rect x="342" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="342" y="91" width="6" height="1" fill="#2b2d33"/><rect x="352" y="91" width="6" height="6" fill="#8fd3e8"/><rect x="352" y="91" width="6" height="1" fill="#2b2d33"/><rect x="345" y="101" width="6" height="8" fill="#6b4a2f"/><rect x="328" y="141" width="40" height="27" fill="#f2e8d5"/><rect x="328" y="165" width="40" height="3" fill="#d6c7a8"/><rect x="326" y="128" width="44" height="15" fill="#8a6fb0"/><rect x="326" y="141" width="44" height="2" fill="#6c5590"/><rect x="332" y="147" width="6" height="6" fill="#8fd3e8"/><rect x="332" y="147" width="6" height="1" fill="#2b2d33"/><rect x="342" y="147" width="6" height="6" fill="#8fd3e8"/><rect x="342" y="147" width="6" height="1" fill="#2b2d33"/><rect x="352" y="147" width="6" height="6" fill="#8fd3e8"/><rect x="352" y="147" width="6" height="1" fill="#2b2d33"/><rect x="345" y="157" width="6" height="8" fill="#6b4a2f"/><rect x="16" y="5" width="40" height="11" fill="#f2e8d5"/><rect x="16" y="13" width="40" height="3" fill="#d6c7a8"/><rect x="14" y="0" width="44" height="7" fill="#8a6fb0"/><rect x="14" y="5" width="44" height="2" fill="#6c5590"/><rect x="20" y="11" width="6" height="6" fill="#8fd3e8"/><rect x="20" y="11" width="6" height="1" fill="#2b2d33"/><rect x="30" y="11" width="6" height="6" fill="#8fd3e8"/><rect x="30" y="11" width="6" height="1" fill="#2b2d33"/><rect x="40" y="11" width="6" height="6" fill="#8fd3e8"/><rect x="40" y="11" width="6" height="1" fill="#2b2d33"/><rect x="33" y="5" width="6" height="8" fill="#6b4a2f"/><rect x="160" y="5" width="40" height="11" fill="#f2e8d5"/><rect x="160" y="13" width="40" height="3" fill="#d6c7a8"/><rect x="158" y="0" width="44" height="7" fill="#4f7cac"/><rect x="158" y="5" width="44" height="2" fill="#3c5f86"/><rect x="164" y="11" width="6" height="6" fill="#8fd3e8"/><rect x="164" y="11" width="6" height="1" fill="#2b2d33"/><rect x="174" y="11" width="6" height="6" fill="#8fd3e8"/><rect x="174" y="11" width="6" height="1" fill="#2b2d33"/><rect x="184" y="11" width="6" height="6" fill="#8fd3e8"/><rect x="184" y="11" width="6" height="1" fill="#2b2d33"/><rect x="177" y="5" width="6" height="8" fill="#6b4a2f"/><rect x="328" y="5" width="40" height="11" fill="#f2e8d5"/><rect x="328" y="13" width="40" height="3" fill="#d6c7a8"/><rect x="326" y="0" width="44" height="7" fill="#4f7cac"/><rect x="326" y="5" width="44" height="2" fill="#3c5f86"/><rect x="332" y="11" width="6" height="6" fill="#8fd3e8"/><rect x="332" y="11" width="6" height="1" fill="#2b2d33"/><rect x="342" y="11" width="6" height="6" fill="#8fd3e8"/><rect x="342" y="11" width="6" height="1" fill="#2b2d33"/><rect x="352" y="11" width="6" height="6" fill="#8fd3e8"/><rect x="352" y="11" width="6" height="1" fill="#2b2d33"/><rect x="345" y="5" width="6" height="8" fill="#6b4a2f"/><rect x="24" y="229" width="40" height="11" fill="#f2e8d5"/><rect x="24" y="237" width="40" height="3" fill="#d6c7a8"/><rect x="22" y="224" width="44" height="7" fill="#4f7cac"/><rect x="22" y="229" width="44" height="2" fill="#3c5f86"/><rect x="28" y="235" width="6" height="6" fill="#8fd3e8"/><rect x="28" y="235" width="6" height="1" fill="#2b2d33"/><rect x="38" y="235" width="6" height="6" fill="#8fd3e8"/><rect x="38" y="235" width="6" height="1" fill="#2b2d33"/><rect x="48" y="235" width="6" height="6" fill="#8fd3e8"/><rect x="48" y="235" width="6" height="1" fill="#2b2d33"/><rect x="41" y="229" width="6" height="8" fill="#6b4a2f"/><rect x="168" y="229" width="40" height="11" fill="#f2e8d5"/><rect x="168" y="237" width="40" height="3" fill="#d6c7a8"/><rect x="166" y="224" width="44" height="7" fill="#8a6fb0"/><rect x="166" y="229" width="44" height="2" fill="#6c5590"/><rect x="172" y="235" width="6" height="6" fill="#8fd3e8"/><rect x="172" y="235" width="6" height="1" fill="#2b2d33"/><rect x="182" y="235" width="6" height="6" fill="#8fd3e8"/><rect x="182" y="235" width="6" height="1" fill="#2b2d33"/><rect x="192" y="235" width="6" height="6" fill="#8fd3e8"/><rect x="192" y="235" width="6" height="1" fill="#2b2d33"/><rect x="185" y="229" width="6" height="8" fill="#6b4a2f"/><rect x="328" y="229" width="40" height="11" fill="#f2e8d5"/><rect x="328" y="237" width="40" height="3" fill="#d6c7a8"/><rect x="326" y="224" width="44" height="7" fill="#d99a3d"/><rect x="326" y="229" width="44" height="2" fill="#b07a2c"/><rect x="332" y="235" width="6" height="6" fill="#8fd3e8"/><rect x="332" y="235" width="6" height="1" fill="#2b2d33"/><rect x="342" y="235" width="6" height="6" fill="#8fd3e8"/><rect x="342" y="235" width="6" height="1" fill="#2b2d33"/><rect x="352" y="235" width="6" height="6" fill="#8fd3e8"/><rect x="352" y="235" width="6" height="1" fill="#2b2d33"/><rect x="345" y="229" width="6" height="8" fill="#6b4a2f"/><rect x="234" y="164" width="12" height="10" fill="#3f7d3a"/><rect x="236" y="162" width="8" height="2" fill="#3f7d3a"/><rect x="234" y="170" width="12" height="2" fill="#2f5f2c"/><rect x="242" y="165" width="3" height="3" fill="#7fb069"/><rect x="239" y="174" width="2" height="4" fill="#6b4a2f"/><rect x="26" y="58" width="12" height="10" fill="#3f7d3a"/><rect x="28" y="56" width="8" height="2" fill="#3f7d3a"/><rect x="26" y="64" width="12" height="2" fill="#2f5f2c"/><rect x="34" y="59" width="3" height="3" fill="#7fb069"/><rect x="31" y="68" width="2" height="4" fill="#6b4a2f"/><rect x="362" y="56" width="12" height="10" fill="#3f7d3a"/><rect x="364" y="54" width="8" height="2" fill="#3f7d3a"/><rect x="362" y="62" width="12" height="2" fill="#2f5f2c"/><rect x="370" y="57" width="3" height="3" fill="#7fb069"/><rect x="367" y="66" width="2" height="4" fill="#6b4a2f"/><rect x="62" y="70" width="52" height="100" fill="#2b2d33"/><rect x="64" y="92" width="48" height="76" fill="#f2e8d5"/><rect x="64" y="164" width="48" height="4" fill="#d6c7a8"/><rect x="62" y="72" width="52" height="4" fill="#c44536"/><rect x="62" y="76" width="52" height="4" fill="#9e3328"/><rect x="62" y="80" width="52" height="4" fill="#c44536"/><rect x="62" y="84" width="52" height="4" fill="#9e3328"/><rect x="62" y="88" width="52" height="4" fill="#c44536"/><rect x="62" y="92" width="52" height="4" fill="#9e3328"/><rect x="110" y="102" width="2" height="60" fill="#d6c7a8"/><rect x="96" y="98" width="20" height="14" fill="#2b2d33"/><rect x="98" y="100" width="16" height="10" fill="#ffffff"/><text x="106" y="108" font-family="monospace" font-weight="700" font-size="9" text-anchor="middle" fill="#e63946">I²</text><rect x="104" y="118" width="6" height="22" fill="#8fd3e8"/><rect x="104" y="118" width="6" height="1" fill="#2b2d33"/><rect x="104" y="144" width="6" height="12" fill="#6b4a2f"/><rect x="70" y="122" width="6" height="6" fill="#8fd3e8"/><rect x="80" y="122" width="6" height="6" fill="#8fd3e8"/><rect x="90" y="122" width="6" height="6" fill="#8fd3e8"/><rect x="112" y="114" width="4" height="10" fill="#c44536"/><rect x="112" y="124" width="4" height="10" fill="#f2e8d5"/><rect x="112" y="134" width="4" height="10" fill="#c44536"/><rect x="112" y="144" width="4" height="10" fill="#f2e8d5"/><rect x="124.8" y="168" width="8" height="13" fill="#2b2d33"/><rect x="125.8" y="169" width="6" height="11" fill="#e0b43a"/><rect x="126.8" y="171" width="4" height="3" fill="#8fd3e8"/><rect x="297.6" y="144" width="8" height="13" fill="#2b2d33"/><rect x="298.6" y="145" width="6" height="11" fill="#3a8fd9"/><rect x="299.6" y="147" width="4" height="3" fill="#8fd3e8"/><rect x="24" y="195.2" width="13" height="8" fill="#2b2d33"/><rect x="25" y="196.2" width="11" height="6" fill="#3a8fd9"/><rect x="32" y="197.2" width="3" height="4" fill="#8fd3e8"/><rect x="147" y="80" width="2" height="2" fill="#e8e2cf"/><rect x="147" y="82" width="2" height="2" fill="#e8e2cf"/><rect x="147" y="84" width="2" height="2" fill="#e8e2cf"/><rect x="147" y="86" width="2" height="2" fill="#e8e2cf"/><rect x="147" y="88" width="2" height="2" fill="#e8e2cf"/><rect x="144" y="90" width="8" height="2" fill="#e8e2cf"/><rect x="145" y="92" width="6" height="2" fill="#e8e2cf"/><rect x="146" y="94" width="4" height="2" fill="#e8e2cf"/><rect x="147" y="96" width="2" height="2" fill="#e8e2cf"/><g class="pin"><rect x="83" y="38" width="10" height="2" fill="#2b2d33"/><rect x="81" y="40" width="14" height="2" fill="#2b2d33"/><rect x="80" y="42" width="16" height="2" fill="#2b2d33"/><rect x="80" y="44" width="16" height="2" fill="#2b2d33"/><rect x="80" y="46" width="16" height="2" fill="#2b2d33"/><rect x="80" y="48" width="16" height="2" fill="#2b2d33"/><rect x="81" y="50" width="14" height="2" fill="#2b2d33"/><rect x="82" y="52" width="12" height="2" fill="#2b2d33"/><rect x="83" y="54" width="10" height="2" fill="#2b2d33"/><rect x="84" y="56" width="8" height="2" fill="#2b2d33"/><rect x="85" y="58" width="6" height="2" fill="#2b2d33"/><rect x="86" y="60" width="4" height="2" fill="#2b2d33"/><rect x="85" y="40" width="6" height="2" fill="#e63946"/><rect x="83" y="42" width="10" height="2" fill="#e63946"/><rect x="82" y="44" width="12" height="2" fill="#e63946"/><rect x="82" y="46" width="12" height="2" fill="#e63946"/><rect x="82" y="48" width="12" height="2" fill="#e63946"/><rect x="82" y="50" width="12" height="2" fill="#e63946"/><rect x="83" y="52" width="10" height="2" fill="#e63946"/><rect x="84" y="54" width="8" height="2" fill="#e63946"/><rect x="85" y="56" width="6" height="2" fill="#e63946"/><rect x="86" y="58" width="4" height="2" fill="#e63946"/><rect x="87" y="60" width="2" height="2" fill="#e63946"/><rect x="86" y="44" width="4" height="4" fill="#ffffff"/></g><text x="129" y="124.0" transform="rotate(-90 129 124.0)" font-family="monospace" font-weight="700" font-size="8" letter-spacing="1" text-anchor="middle" fill="#fff" stroke="#2b2d33" stroke-width="2.5" paint-order="stroke">TORO MAZOTE</text><text x="273.6" y="104" transform="rotate(-90 273.6 104)" font-family="monospace" font-weight="700" font-size="8" letter-spacing="1" text-anchor="middle" fill="#fff" stroke="#2b2d33" stroke-width="2.5" paint-order="stroke">AV. YUNGAY</text><rect x="136" y="188" width="200" height="34" fill="#2b2d33"/><rect x="138" y="190" width="196" height="30" fill="#ffffff"/><rect x="140" y="192" width="192" height="26" fill="#2b2d33"/><rect x="141" y="193" width="190" height="24" fill="#ffffff"/><text x="148" y="203" font-family="monospace" font-weight="700" font-size="9" fill="#2b2d33">I² ILUSIONES INDUSTRIALES</text><text x="148" y="215" font-family="monospace" font-size="8" fill="#2b2d33">Toro Mazote 1201 D · San Felipe</text><rect x="322" y="210" width="5" height="2" fill="#e63946"/><rect x="323" y="212" width="3" height="2" fill="#e63946"/><rect x="360" y="6" width="16" height="22" fill="#2b2d33"/><rect x="362" y="8" width="12" height="18" fill="#ffffff"/><rect x="367" y="10" width="2" height="2" fill="#e63946"/><rect x="366" y="12" width="4" height="2" fill="#e63946"/><rect x="365" y="14" width="6" height="2" fill="#e63946"/><rect x="364" y="16" width="8" height="2" fill="#e63946"/><text x="368" y="25" font-family="monospace" font-weight="700" font-size="7" text-anchor="middle" fill="#2b2d33">N</text></svg><span>Mapa ilustrado · toca para abrir en Google Maps</span></a>
   <div>
    <h2>Visítanos en San Felipe</h2>
    <p class="addr"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="addr">Toro Mazote 1201 D, San Felipe, Chile</span></p>
@@ -511,6 +567,16 @@ document.documentElement.dataset.tema=t;})();
 
 <a class="btn wa fab" id="fab" href="#" target="_blank" rel="noopener" hidden aria-label="Escríbenos por WhatsApp">
  <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg><span>Escríbenos</span></a>
+
+<button class="pill" id="listaPill" hidden><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Mi lista · <b id="pillN">0</b></span><span id="pillT"></span></button>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTit">
+ <div class="dpanel">
+  <div class="dh"><h2 id="dTit">Mi lista</h2><button id="dClose" aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="db" id="dBody"></div>
+  <div class="df" id="dFoot"></div>
+ </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dName">
  <div class="box" id="box"></div>
@@ -574,6 +640,7 @@ function toConfig(rows){
     else if (k.startsWith("avisar")) c.umbral = num(v);
     else if (k.startsWith("direccion") && v) c.dir = v;
     else if (k.startsWith("horario") && v) c.horario = v;
+    else if (k.startsWith("ultima") && v) c.actualizado = v;
   }
   return c;
 }
@@ -588,8 +655,8 @@ const waLink = txt => CFG.wa ? "https://wa.me/" + CFG.wa + "?text=" + encodeURIC
 function waMsg(p){
   const det = [metaOf(p), [p.idioma, p.condicion].filter(Boolean).join(" · ")].filter(Boolean);
   const out = status(p) === "out";
-  return (out ? "¡Hola! Vi en la web este producto agotado y quería saber si les llegará más:" : "¡Hola! Me interesa este producto de la web:") +
-    "\n\n• " + p.nombre + (det.length ? "\n• " + det.join("\n• ") : "") + "\n• Precio: " + clp(p.precio) + (out ? "" : "\n\n¿Está disponible?");
+  return (out ? "¡Hola! Me interesa este producto que aparece agotado en la web. ¿Me avisan cuando vuelva a llegar?" : "¡Hola! Me interesa este producto de la web:") +
+    "\n\n• " + p.nombre + (det.length ? "\n• " + det.join("\n• ") : "") + "\n• Precio: " + clp(p.precio) + "\n• Link: " + linkDe(p) + (out ? "" : "\n\n¿Está disponible?");
 }
 function picHTML(p){
   const ph = '<div class="ph"><div><b>' + esc(p.nombre) + '</b><small>' + esc(p.kind === "singles" ? "Foto próximamente" : (p.tipo || "Sellado")) + '</small></div></div>';
@@ -620,18 +687,23 @@ function setFilters(){
   if (tab === "singles") fill(cat, "Condición", pool.map(p => p.condicion), cat.value);
   else if (tab === "sellados") fill(cat, "Tipo", pool.map(p => p.tipo), cat.value);
   else { cat.innerHTML = ""; cat.value = ""; cat.hidden = true; }
+  const rar = $("#fRar");
+  if (tab !== "sellados") fill(rar, "Rareza", pool.filter(p => p.kind === "singles").map(p => p.rareza), rar.value);
+  else { rar.innerHTML = ""; rar.value = ""; rar.hidden = true; }
 }
 function render(){
   const q = norm($("#q").value), e = $("#fExp").value, i = $("#fIdi").value, c = $("#fCat").value, d = $("#fDisp").checked, o = $("#fOrd").value;
-  for (const s of ["#fExp","#fIdi","#fCat"]) $(s).classList.toggle("on", !!$(s).value);
-  $("#clear").hidden = !(q || e || i || c || d);
+  const ra = $("#fRar").value, pr = $("#fPre").value.split("-"), pMin = +pr[0] || 0, pMax = pr[1] ? +pr[1] : Infinity;
+  for (const s of ["#fExp","#fIdi","#fCat","#fRar","#fPre"]) $(s).classList.toggle("on", !!$(s).value);
+  $("#clear").hidden = !(q || e || i || c || d || ra || $("#fPre").value);
   let list = ALL.filter(p => (tab === "todo" || p.kind === tab) && (!e || p.expansion === e) && (!i || p.idioma === i) &&
-    (!c || p.condicion === c || p.tipo === c) && (!d || p.stock > 0) &&
+    (!c || p.condicion === c || p.tipo === c) && (!d || p.stock > 0) && (!ra || p.rareza === ra) &&
+    (!$("#fPre").value || (p.precio >= pMin && p.precio <= pMax)) &&
     (!q || norm([p.nombre,p.expansion,p.numero,p.rareza,p.tipo,p.idioma].join(" ")).includes(q)));
   const rank = p => (status(p) === "out" ? 2 : 0) - (p.destacado ? 1 : 0);
   list.sort(o === "nuevo" ? nuevoPrimero : o === "pa" ? (a,b) => a.precio - b.precio : o === "pd" ? (a,b) => b.precio - a.precio :
             o === "az" ? (a,b) => a.nombre.localeCompare(b.nombre,"es") : (a,b) => rank(a) - rank(b));
-  $("#count").textContent = list.length + (list.length === 1 ? " producto" : " productos");
+  $("#count").innerHTML = list.length + (list.length === 1 ? " producto" : " productos") + (hace() ? ' · <span class="upd">Actualizado ' + hace() + '</span>' : "");
   $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
     '<div class="empty"><b>No encontramos productos con esos filtros</b>Prueba con otra búsqueda o escríbenos: quizás lo tenemos guardado.</div>';
 }
@@ -653,12 +725,84 @@ function openItem(id){
     '<dl class="spec">' + rows.filter(r => r[1]).map(r => '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>').join("") + '</dl>' +
     (p.descripcion ? '<p class="desc">' + esc(p.descripcion) + '</p>' : "") +
     '<div class="buy"><div class="big">' + clp(p.precio) + '</div><span class="stat ' + s + '">' + label[s] + '</span></div>' +
-    '<a class="btn wa" target="_blank" rel="noopener" href="' + esc(waLink(waMsg(p))) + '">' + WA_ICON + (s === "out" ? "Preguntar si llegará más" : "Consultar por WhatsApp") + '</a>' +
-    '<p class="note">Se abre WhatsApp con un mensaje listo sobre este producto.</p></div>';
+    (s === "out" ? "" : '<button class="btn ink" id="addLista" data-slug="' + esc(p.slug) + '">' + BAG + (enLista(p.slug) ? "En tu lista (" + enLista(p.slug) + ") · agregar otra" : "Agregar a mi lista") + '</button>') +
+    '<div class="acc"><a class="btn wa" target="_blank" rel="noopener" href="' + esc(waLink(waMsg(p))) + '">' + WA_ICON + (s === "out" ? "Avísame cuando llegue" : "Consultar por WhatsApp") + '</a>' +
+    '<button class="btn line" id="shareBtn" data-slug="' + esc(p.slug) + '">' + SHARE + 'Compartir</button></div>' +
+    '<p class="note">' + (s === "out" ? "Te escribimos cuando vuelva a llegar." : "Junta varios productos en tu lista y consúltalos en un solo mensaje.") + '</p></div>';
   if (s === "out") { const im = $("#box .pic img"); if (im) im.style.filter = "grayscale(1)"; }
   $("#sheet").classList.add("on"); document.body.style.overflow = "hidden"; $(".x").focus();
+  try { history.replaceState(null, "", "?p=" + encodeURIComponent(p.slug) + location.hash); } catch (e) {}
 }
-function closeItem(){ $("#sheet").classList.remove("on"); document.body.style.overflow = ""; }
+function closeItem(){
+  if (!$("#sheet").classList.contains("on")) return;
+  $("#sheet").classList.remove("on"); document.body.style.overflow = "";
+  try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+}
+const BAG = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>', SHARE = '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></svg>';
+const slugify = t => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
+function asignarSlugs(){ const usados = {}; for (const p of ALL){ let b = slugify([p.nombre, p.numero, p.kind === "sellados" ? p.tipo : "", p.idioma].filter(Boolean).join(" ")) || p.id, k = b, n = 2; while (usados[k]) k = b + "-" + n++; usados[k] = 1; p.slug = k; } }
+const linkDe = p => location.origin + location.pathname + "?p=" + encodeURIComponent(p.slug);
+let tt;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 2400); }
+function hace(){
+  if (!CFG.actualizado) return "";
+  const d = new Date(CFG.actualizado); if (isNaN(d)) return "";
+  const m = Math.round((Date.now() - d) / 60000);
+  if (m < 2) return "recién"; if (m < 60) return "hace " + m + " min"; if (m < 1440) return "hace " + Math.round(m / 60) + " h";
+  return "el " + d.toLocaleDateString("es-CL", {day:"numeric", month:"short"});
+}
+// --- Mi lista (se guarda en el celular del cliente)
+let LISTA = []; try { LISTA = JSON.parse(localStorage.getItem("lista_v1") || "[]"); } catch (e) {}
+let ENTREGA = ""; try { ENTREGA = localStorage.getItem("entrega_v1") || ""; } catch (e) {}
+const guardarLista = () => { try { localStorage.setItem("lista_v1", JSON.stringify(LISTA)); } catch (e) {} pintarLista(); };
+const enLista = slug => (LISTA.find(x => x.slug === slug) || {}).n || 0;
+const ENTREGAS = [["retiro","Retiro en la tienda","Toro Mazote 1201 D, San Felipe"],["sanfelipe","Entrega a domicilio en San Felipe","A coordinar por WhatsApp"],["santiago","Entrega a domicilio en Santiago","Los días martes"]];
+function itemsLista(){ return LISTA.map(x => ({x, p: ALL.find(p => p.slug === x.slug)})); }
+function pintarLista(){
+  const it = itemsLista(), ok = it.filter(o => o.p && o.p.stock > 0);
+  const n = it.reduce((a, o) => a + o.x.n, 0), tot = ok.reduce((a, o) => a + o.p.precio * Math.min(o.x.n, o.p.stock), 0);
+  $("#listaCnt").textContent = n; $("#listaCnt").hidden = !n;
+  $("#listaPill").hidden = !n || $("#drawer").classList.contains("on"); $("#pillN").textContent = n; $("#pillT").textContent = tot ? "· " + clp(tot) : "";
+  if (!$("#drawer").classList.contains("on")) return;
+  if (!it.length) {
+    $("#dBody").innerHTML = '<div class="vacia"><b>Tu lista está vacía</b>Abre un producto y toca "Agregar a mi lista". Después nos mandas todo en un solo mensaje.</div>';
+    $("#dFoot").innerHTML = ""; return;
+  }
+  $("#dBody").innerHTML = it.map(o => {
+    if (!o.p) return '<div class="li"><div class="th">—</div><div><b>Producto no disponible</b><span class="ko">Ya no está en el catálogo</span></div><button class="rm" data-rm="' + esc(o.x.slug) + '">Quitar</button></div>';
+    const out = o.p.stock <= 0;
+    return '<div class="li"><div class="th">' + (o.p.foto ? '<img src="' + esc(o.p.foto) + '" alt="">' : "Sin foto") + '</div>' +
+      '<div><b>' + esc(o.p.nombre) + '</b><small>' + esc([metaOf(o.p), o.p.idioma, o.p.kind === "singles" ? short(o.p.condicion) : ""].filter(Boolean).join(" · ")) + '</small>' +
+      (out ? '<span class="ko">Se agotó</span>' : '<span class="pr">' + clp(o.p.precio) + '</span>') + '</div>' +
+      '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">' + (out ? "" : '<div class="qty"><button data-q="-1" data-s="' + esc(o.x.slug) + '" aria-label="Menos">−</button><em>' + o.x.n + '</em><button data-q="1" data-s="' + esc(o.x.slug) + '" aria-label="Más">+</button></div>') +
+      '<button class="rm" data-rm="' + esc(o.x.slug) + '">Quitar</button></div></div>';
+  }).join("") +
+    '<h3>¿Cómo lo quieres recibir?</h3><div class="ent">' + ENTREGAS.map(e => '<label><input type="radio" name="ent" value="' + e[0] + '"' + (ENTREGA === e[0] ? " checked" : "") + '><span>' + e[1] + '<small>' + e[2] + '</small></span></label>').join("") + '</div>' +
+    '<h3>Tus datos (opcional)</h3><input class="fld" id="lNom" placeholder="Tu nombre" autocomplete="name"><textarea class="fld" id="lCom" placeholder="Comentario (ej: comuna o dirección para la entrega)"></textarea>';
+  $("#dFoot").innerHTML = '<div class="tot"><span>Subtotal</span><b>' + clp(tot) + '</b></div>' +
+    '<a class="btn wa" id="lEnviar" target="_blank" rel="noopener" href="#">' + WA_ICON + 'Enviar pedido por WhatsApp</a>' +
+    '<p class="legal">Es una consulta: la tienda confirma el stock y coordina el pago y la entrega por WhatsApp.</p><button class="rm" id="lVaciar" style="align-self:center">Vaciar lista</button>';
+  actualizarEnvio();
+}
+function mensajeLista(){
+  const ok = itemsLista().filter(o => o.p && o.p.stock > 0);
+  const ent = ENTREGAS.find(e => e[0] === ENTREGA);
+  const nom = ($("#lNom") || {}).value || "", com = ($("#lCom") || {}).value || "";
+  let tot = 0;
+  const lineas = ok.map((o, i) => { const n = Math.min(o.x.n, o.p.stock); tot += o.p.precio * n;
+    return (i + 1) + ". " + o.p.nombre + " (" + [metaOf(o.p), o.p.idioma, o.p.kind === "singles" ? short(o.p.condicion) : ""].filter(Boolean).join(" · ") + ") x" + n + " — " + clp(o.p.precio * n); });
+  return "¡Hola! Quiero consultar por estos productos de la web:\n\n" + lineas.join("\n") + "\n\nSubtotal: " + clp(tot) +
+    "\nEntrega: " + (ent ? ent[1] + (ent[0] === "santiago" ? " (martes)" : "") : "por definir") + (nom.trim() ? "\nNombre: " + nom.trim() : "") + (com.trim() ? "\nComentario: " + com.trim() : "") + "\n\n¿Están disponibles?";
+}
+function actualizarEnvio(){ const a = $("#lEnviar"); if (a) a.href = waLink(mensajeLista()); }
+function abrirLista(){ $("#drawer").classList.add("on"); document.body.style.overflow = "hidden"; pintarLista(); }
+function cerrarLista(){ if (!$("#drawer").classList.contains("on")) return; $("#drawer").classList.remove("on"); document.body.style.overflow = ""; pintarLista(); }
+function agregar(slug){
+  const p = ALL.find(x => x.slug === slug); if (!p || p.stock <= 0) return;
+  const it = LISTA.find(x => x.slug === slug);
+  if (it) { if (it.n >= p.stock) { toast("Solo quedan " + p.stock + " disponibles"); return; } it.n++; } else LISTA.push({slug, n: 1});
+  guardarLista(); toast("Agregado a tu lista"); const b = $("#addLista"); if (b) b.lastChild.textContent = "En tu lista (" + enLista(slug) + ") · agregar otra";
+}
 const nuevoPrimero = (a,b) => (b.ingreso || "").localeCompare(a.ingreso || "") || b.orden - a.orden;
 function nuevos(){
   const lista = ALL.filter(p => p.stock > 0 && p.ingreso).sort(nuevoPrimero).slice(0, 10);
@@ -689,7 +833,7 @@ function applyConfig(){
     const abierto = min >= abre && min < cierra;
     const e = $("#estado"); e.hidden = false; e.className = "estado " + (abierto ? "si" : "no"); e.textContent = abierto ? "Abierto ahora" : "Cerrado ahora";
   }
-  $("#maps").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dir);
+  $("#maps").href = $("#mapaLink").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(dir);
   if (CFG.ig){ const u = "https://instagram.com/" + CFG.ig; for (const a of [$("#ig"), $("#fIg")]){ a.href = u; a.hidden = false; } $("#fIg").textContent = "@" + CFG.ig; }
   if (CFG.wa){ const u = waLink("¡Hola! Vengo de la web de " + (CFG.nombre || "la tienda") + " y quería hacer una consulta."); for (const a of [$("#fab"), $("#fWa"), $("#waTop"), $("#waVisit")]){ a.href = u; a.hidden = false; } }
 }
@@ -700,8 +844,25 @@ document.addEventListener("click", ev => {
   const b = ev.target.closest(".tabs button"); if (b) setTab(b.dataset.t, false);
   const go = ev.target.closest(".cta a[href^='#s']"); if (go) { ev.preventDefault(); setTab(go.getAttribute("href").slice(1), true); }
   if (ev.target.closest("#verNuevos")) { ev.preventDefault(); $("#fOrd").value = "nuevo"; setTab("todo", true); }
-  if (ev.target.closest("#clear")) { $("#q").value = ""; for (const s of ["#fExp","#fIdi","#fCat"]) $(s).value = ""; $("#fDisp").checked = false; render(); }
+  if (ev.target.closest("#clear")) { $("#q").value = ""; for (const s of ["#fExp","#fIdi","#fCat","#fRar","#fPre"]) $(s).value = ""; $("#fDisp").checked = false; render(); }
+  const ad = ev.target.closest("#addLista"); if (ad) agregar(ad.dataset.slug);
+  const sh = ev.target.closest("#shareBtn"); if (sh) compartir(sh.dataset.slug);
+  if (ev.target.closest("#listaBtn,#listaPill")) { closeItem(); abrirLista(); }
+  if (ev.target.closest("#dClose") || ev.target === $("#drawer")) cerrarLista();
+  const qb = ev.target.closest("[data-q]"); if (qb) { const it = LISTA.find(x => x.slug === qb.dataset.s), p = ALL.find(x => x.slug === qb.dataset.s);
+    if (it) { it.n = Math.max(1, Math.min(p ? p.stock : 99, it.n + Number(qb.dataset.q))); guardarLista(); } }
+  const rm = ev.target.closest("[data-rm]"); if (rm) { LISTA = LISTA.filter(x => x.slug !== rm.dataset.rm); guardarLista(); }
+  if (ev.target.closest("#lVaciar")) { LISTA = []; guardarLista(); }
+  if (ev.target.closest("#lEnviar")) { if (!ENTREGA) { ev.preventDefault(); toast("Elige cómo quieres recibirlo"); } }
 });
+document.addEventListener("change", ev => { if (ev.target.name === "ent") { ENTREGA = ev.target.value; try { localStorage.setItem("entrega_v1", ENTREGA); } catch (e) {} actualizarEnvio(); } });
+document.addEventListener("input", ev => { if (ev.target.id === "lNom" || ev.target.id === "lCom") actualizarEnvio(); });
+async function compartir(slug){
+  const p = ALL.find(x => x.slug === slug); if (!p) return;
+  const url = linkDe(p);
+  if (navigator.share) { try { await navigator.share({title: p.nombre, text: p.nombre + " · " + clp(p.precio) + " en " + (CFG.nombre || "Ilusiones Industriales"), url}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); toast("Link copiado: pégalo donde quieras"); } catch (e) { prompt("Copia este link:", url); }
+}
 function setTema(t){
   $("#tema-claro").media = t === "oscuro" ? "not all" : "all";
   $("#tema-oscuro").media = t === "oscuro" ? "all" : "not all";
@@ -711,24 +872,41 @@ function setTema(t){
 }
 setTema(document.documentElement.dataset.tema || "claro");
 document.querySelectorAll(".theme button").forEach(b => b.addEventListener("click", () => { setTema(b.dataset.tema); try { localStorage.setItem("tema", b.dataset.tema); } catch (e) {} }));
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeItem(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") { closeItem(); cerrarLista(); } });
 document.addEventListener("error", ev => { const im = ev.target; if (im.tagName === "IMG" && im.dataset.ph) { const tp = im.nextElementSibling; if (tp && tp.tagName === "TEMPLATE") im.replaceWith(tp.content.cloneNode(true)); } }, true);
-for (const id of ["#q","#fExp","#fIdi","#fCat","#fDisp","#fOrd"]) $(id).addEventListener("input", render);
+for (const id of ["#q","#fExp","#fIdi","#fCat","#fRar","#fPre","#fDisp","#fOrd"]) $(id).addEventListener("input", render);
 addEventListener("hashchange", () => setTab(location.hash.slice(1), true));
 
+let primera = true;
+function aplicar(s, l, c){
+  CFG = Object.assign({umbral:2}, toConfig(parseCSV(c)));
+  ALL = [...toItems(parseCSV(s), "singles"), ...toItems(parseCSV(l), "sellados")];
+  asignarSlugs(); applyConfig(); hero(); nuevos();
+  if (primera) {
+    primera = false; setTab(location.hash.slice(1), false);
+    const pedido = new URLSearchParams(location.search).get("p");
+    if (pedido) { const p = ALL.find(x => x.slug === pedido); if (p) openItem(p.id); else toast("Ese producto ya no está disponible"); }
+  } else { setFilters(); render(); }
+  pintarLista();
+}
 async function load(){
+  // 1) Muestra al tiro la última versión guardada en este celular (si existe)
+  let cache = null;
+  if (!window.__DEMO__) { try { cache = JSON.parse(localStorage.getItem("catalogo_v1") || "null"); } catch (e) {} }
+  if (cache && cache.s) { try { aplicar(cache.s, cache.l, cache.c); } catch (e) { cache = null; } }
+  // 2) Trae la versión nueva de la planilla y actualiza la página
   try {
     let s, l, c;
     if (window.__DEMO__) ({singles:s, sellados:l, config:c} = window.__DEMO__);
     else [s, l, c] = await Promise.all(["singles","sellados","config"].map(k => fetch(BASE + GID[k], {cache:"no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })));
     if (window.__DEMO__) $("#demo").hidden = false;
-    CFG = Object.assign({umbral:2}, toConfig(parseCSV(c)));
-    ALL = [...toItems(parseCSV(s), "singles"), ...toItems(parseCSV(l), "sellados")];
-    applyConfig(); hero(); nuevos(); setTab(location.hash.slice(1), false);
+    else try { localStorage.setItem("catalogo_v1", JSON.stringify({t: Date.now(), s, l, c})); } catch (e) {}
+    aplicar(s, l, c);
   } catch (err) {
+    console.error(err);
+    if (cache && cache.s) { toast("Sin conexión: mostrando la última versión guardada"); return; }
     $("#count").textContent = "";
     $("#grid").innerHTML = '<div class="empty"><b>No pudimos cargar el catálogo</b>Revisa tu conexión y recarga la página. Si sigue fallando, escríbenos por Instagram.</div>';
-    console.error(err);
   }
 }
 load();

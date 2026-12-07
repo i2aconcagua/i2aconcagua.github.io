@@ -417,6 +417,7 @@ function appGuardar(p) {
         }
       }
     }
+    marcarActualizacion_();
     return { ok: true, fila: r };
   } finally {
     lock.releaseLock();
@@ -439,6 +440,7 @@ function appActualizar(hoja, fila, nombre, cambios) {
     if ('precio' in cambios && c.precio >= 0) sh.getRange(r + 1, c.precio + 1).setValue(numero_(cambios.precio));
     if ('visible' in cambios && c.visible >= 0) sh.getRange(r + 1, c.visible + 1).setValue(cambios.visible ? 'Sí' : 'No');
     if ('destacado' in cambios && c.destacado >= 0) sh.getRange(r + 1, c.destacado + 1).setValue(cambios.destacado ? 'Sí' : 'No');
+    marcarActualizacion_();
     return { fila: r + 1 };
   } finally {
     lock.releaseLock();
@@ -470,6 +472,7 @@ function appEliminar(items) {
       });
       filas.sort((a, b) => b - a).forEach(f => { sh.deleteRow(f); n++; });
     });
+    if (n) marcarActualizacion_();
     return { eliminados: n };
   } finally {
     lock.releaseLock();
@@ -532,4 +535,23 @@ function respaldoSemanal() {
     if (f.getName().indexOf('Respaldo inventario ') === 0) copias.push(f);
   }
   copias.sort((a, b) => b.getDateCreated() - a.getDateCreated()).slice(8).forEach(f => f.setTrashed(true));
+}
+
+/* ---------- Última actualización (la página muestra "Actualizado hace X") ---------- */
+function marcarActualizacion_() {
+  try {
+    const ss = SpreadsheetApp.getActive();
+    const sh = ss.getSheets().filter(x => norm_(x.getName()).indexOf('configuracion') === 0)[0];
+    if (!sh) return;
+    const valor = Utilities.formatDate(new Date(), 'America/Santiago', "yyyy-MM-dd'T'HH:mm:ssXXX");
+    const col = sh.getRange(1, 1, Math.max(1, sh.getLastRow()), 1).getValues().map(r => norm_(r[0]));
+    let fila = col.findIndex(x => x.indexOf('ultima actualizacion') === 0) + 1;
+    if (!fila) { fila = sh.getLastRow() + 1; sh.getRange(fila, 1, 1, 3).setValues([['Última actualización', '', 'Se llena sola: no editar']]); }
+    sh.getRange(fila, 2).setNumberFormat('@').setValue(valor);
+  } catch (e) {}
+}
+
+// Se ejecuta sola cuando alguien edita la planilla a mano
+function onEdit(e) {
+  try { if (e && e.range && HOJAS.indexOf(e.range.getSheet().getName()) >= 0) marcarActualizacion_(); } catch (err) {}
 }
